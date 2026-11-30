@@ -1,0 +1,41 @@
+{
+  "common": {
+    "appName": "SB Car Rental Staff",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "language": "Language",
+    "english": "English",
+    "arabic": "العربية"
+  },
+  "login": {
+    "title": "Staff sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "invalid": "Wrong email or password.",
+    "notStaff": "This account doesn't have staff access. Ask the owner to add you.",
+    "linkExpired": "That link has expired. Ask the owner to send a new invite."
+  },
+  "setPassword": {
+    "title": "Choose your password",
+    "help": "At least 10 characters. You'll use it to sign in on this phone.",
+    "password": "New password",
+    "confirm": "Type it again",
+    "mismatch": "The two passwords don't match.",
+    "tooShort": "Use at least 10 characters.",
+    "submit": "Save password",
+    "submitting": "Saving…"
+  },
+  "today": {
+    "title": "Today",
+    "hello": "Hello, {name}",
+    "role": "Role: {role}",
+    "comingSoon": "Bookings, pick-ups and returns will show here (Phase 1)."
+  },
+  "roles": {
+    "customer": "Customer",
+    "staff": "Staff",
+    "admin": "Admin"
+  }
+}
