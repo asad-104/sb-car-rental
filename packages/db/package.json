@@ -1,0 +1,19 @@
+{
+  "name": "@sb/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "@sb/tsconfig": "workspace:*",
+    "typescript": "^5"
+  }
+}
