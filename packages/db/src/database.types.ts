@@ -159,6 +159,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"customer_documents": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"id": string,"kind": Database["public"]['Enums']["doc_kind"],"storage_path": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"id"?: string,"kind": Database["public"]['Enums']["doc_kind"],"storage_path": string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["doc_kind"],"storage_path"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_documents_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"customer_profiles": {
+                  Row: {
+                    "blocked": boolean,"created_at": string,"date_of_birth": string,"licence_expiry": string,"licence_foreign": boolean,"nationality": string,"passport_expiry": string,"passport_number": string,"terms_accepted_at": string | null,"terms_version": string | null,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "blocked"?: boolean,"created_at"?: string,"date_of_birth": string,"licence_expiry": string,"licence_foreign"?: boolean,"nationality": string,"passport_expiry": string,"passport_number": string,"terms_accepted_at"?: string | null,"terms_version"?: string | null,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "blocked"?: boolean,"created_at"?: string,"date_of_birth"?: string,"licence_expiry"?: string,"licence_foreign"?: boolean,"nationality"?: string,"passport_expiry"?: string,"passport_number"?: string,"terms_accepted_at"?: string | null,"terms_version"?: string | null,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_profiles_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"email": string | null,"full_name": string | null,"id": string,"is_active": boolean,"locale": Database["public"]['Enums']["app_locale"],"phone": string | null,"role": Database["public"]['Enums']["app_role"],"updated_at": string
@@ -216,11 +256,22 @@ isOneToOne: false
             "auth_role":
 { Args: Record<PropertyKey, never>; Returns: Database["public"]['Enums']["app_role"]
                            },
+"cancel_booking":
+{ Args: { "p_booking_id": string,"p_note"?: string }; Returns: undefined
+                           },
+"create_booking":
+{ Args: { "p_car_id": string,"p_pickup": string,"p_return": string }; Returns: {
+              "flag_reasons": (string)[],"id": string,"ref": string,"status": Database["public"]['Enums']["booking_status"]
+            }[]
+                           },
 "custom_access_token_hook":
 { Args: { "event": Json }; Returns: Json
                            },
 "default_branch_id":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"evaluate_auto_approval":
+{ Args: { "p_customer": string,"p_pickup": string,"p_return": string }; Returns: (string)[]
                            },
 "is_admin_mfa":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -233,6 +284,9 @@ isOneToOne: false
                            },
 "late_fee_sen":
 { Args: { "p_actual": string,"p_due": string,"p_fee_per_hour_sen": number,"p_grace_min": number }; Returns: number
+                           },
+"myt_date":
+{ Args: { "p_at": string }; Returns: string
                            },
 "new_booking_ref":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -285,7 +339,7 @@ isOneToOne: false
       } }
           }
           Enums: {
-            "app_locale": "en"|"ar","app_role": "customer"|"staff"|"admin","booking_status": "pending_payment"|"flagged"|"confirmed"|"on_rent"|"overdue"|"returned"|"closed"|"cancelled","cancel_reason": "no_show"|"customer"|"staff"|"rejected"|"payment_timeout","car_status": "available"|"on_rent"|"maintenance","payment_method": "cash"|"online","payment_status": "unpaid"|"deposit_paid"|"paid"|"refund_due"|"refunded","transmission": "auto"|"manual"
+            "app_locale": "en"|"ar","app_role": "customer"|"staff"|"admin","booking_status": "pending_payment"|"flagged"|"confirmed"|"on_rent"|"overdue"|"returned"|"closed"|"cancelled","cancel_reason": "no_show"|"customer"|"staff"|"rejected"|"payment_timeout","car_status": "available"|"on_rent"|"maintenance","doc_kind": "passport"|"licence_front"|"licence_back"|"idp","payment_method": "cash"|"online","payment_status": "unpaid"|"deposit_paid"|"paid"|"refund_due"|"refunded","transmission": "auto"|"manual"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -401,7 +455,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "app_locale": ["en", "ar"],"app_role": ["customer", "staff", "admin"],"booking_status": ["pending_payment", "flagged", "confirmed", "on_rent", "overdue", "returned", "closed", "cancelled"],"cancel_reason": ["no_show", "customer", "staff", "rejected", "payment_timeout"],"car_status": ["available", "on_rent", "maintenance"],"payment_method": ["cash", "online"],"payment_status": ["unpaid", "deposit_paid", "paid", "refund_due", "refunded"],"transmission": ["auto", "manual"]
+            "app_locale": ["en", "ar"],"app_role": ["customer", "staff", "admin"],"booking_status": ["pending_payment", "flagged", "confirmed", "on_rent", "overdue", "returned", "closed", "cancelled"],"cancel_reason": ["no_show", "customer", "staff", "rejected", "payment_timeout"],"car_status": ["available", "on_rent", "maintenance"],"doc_kind": ["passport", "licence_front", "licence_back", "idp"],"payment_method": ["cash", "online"],"payment_status": ["unpaid", "deposit_paid", "paid", "refund_due", "refunded"],"transmission": ["auto", "manual"]
           }
         }
 } as const

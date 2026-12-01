@@ -13,7 +13,8 @@ export function SiteFooter() {
           <Link className="ui-focus inline-flex min-h-11 items-center hover:text-ink" href="/#cars">Cars and prices</Link>
           <Link className="ui-focus inline-flex min-h-11 items-center hover:text-ink" href="/#how">How it works</Link>
           <Link className="ui-focus inline-flex min-h-11 items-center hover:text-ink" href="/#questions">Questions</Link>
-          <Link className="ui-focus inline-flex min-h-11 items-center hover:text-ink" href="/account">Sign in</Link>
+          <Link className="ui-focus inline-flex min-h-11 items-center hover:text-ink" href="/bookings">My bookings</Link>
+          <Link className="ui-focus inline-flex min-h-11 items-center hover:text-ink" href="/privacy">Privacy</Link>
         </nav>
         <p>© 2026 SB Car Rental</p>
       </div>
