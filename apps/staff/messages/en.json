@@ -31,11 +31,119 @@
     "title": "Today",
     "hello": "Hello, {name}",
     "role": "Role: {role}",
-    "comingSoon": "Bookings, pick-ups and returns will show here (Phase 1)."
+    "comingSoon": "New bookings, pick-ups and returns will show here."
   },
   "roles": {
     "customer": "Customer",
     "staff": "Staff",
     "admin": "Admin"
+  },
+  "nav": {
+    "today": "Today",
+    "cars": "Cars",
+    "me": "Me"
+  },
+  "me": {
+    "title": "Me"
+  },
+  "status": {
+    "available": "Available",
+    "on_rent": "On rent",
+    "maintenance": "Service"
+  },
+  "cars": {
+    "title": "Cars",
+    "add": "Add car",
+    "all": "All",
+    "empty": "No cars yet. Add the first one.",
+    "emptyFilter": "No cars with this status.",
+    "retired": "Retired",
+    "detail": {
+      "year": "Year",
+      "seats": "Seats",
+      "gearbox": "Gearbox",
+      "auto": "Automatic",
+      "manual": "Manual",
+      "dailyRate": "Daily rate",
+      "deposit": "Deposit",
+      "lateFee": "Late fee per hour",
+      "odometer": "Odometer",
+      "km": "{km} km",
+      "upcoming": "Next bookings",
+      "noUpcoming": "No bookings coming up.",
+      "back": "All cars",
+      "noPhoto": "No photo yet"
+    },
+    "wizard": {
+      "step": "Step {n} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "cancel": "Cancel",
+      "photos": {
+        "title": "Take photos of the car",
+        "help": "Front first: it is the photo customers see. Then the sides and the back.",
+        "take": "Take photo",
+        "cover": "Cover",
+        "remove": "Remove photo",
+        "need": "Take at least one photo."
+      },
+      "make": {
+        "title": "Which make?",
+        "other": "Other"
+      },
+      "model": {
+        "title": "Which model?",
+        "other": "Other model",
+        "typeIt": "Type the model"
+      },
+      "year": {
+        "title": "Which year?"
+      },
+      "plate": {
+        "title": "Number plate",
+        "help": "Letters and numbers as on the plate.",
+        "invalid": "Use 2 to 12 letters and numbers."
+      },
+      "gearbox": {
+        "title": "Gearbox"
+      },
+      "seats": {
+        "title": "How many seats?"
+      },
+      "rate": {
+        "title": "Price per day",
+        "help": "For 24 hours, in ringgit.",
+        "suggested": "Same as the other {model}"
+      },
+      "deposit": {
+        "title": "Security deposit",
+        "help": "Paid in cash at pick-up, returned when the car is back."
+      },
+      "lateFee": {
+        "title": "Late fee per hour",
+        "help": "Charged for each started hour after the first free hour."
+      },
+      "money": {
+        "invalid": "Type an amount in ringgit, like 120 or 85.50."
+      },
+      "review": {
+        "title": "Check and add",
+        "add": "Add car",
+        "adding": "Adding the car…",
+        "plateTaken": "A car with this plate is already in the list.",
+        "failed": "The car was not added. Check the connection and try again.",
+        "car": "Car"
+      }
+    }
+  },
+  "bookingStatus": {
+    "pending_payment": "Waiting for payment",
+    "flagged": "Needs approval",
+    "confirmed": "Confirmed",
+    "on_rent": "On rent",
+    "overdue": "Overdue",
+    "returned": "Returned",
+    "closed": "Closed",
+    "cancelled": "Cancelled"
   }
 }

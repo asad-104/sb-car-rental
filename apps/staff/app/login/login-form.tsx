@@ -33,12 +33,12 @@ export function LoginForm({ signOutFirst }: { signOutFirst: boolean }) {
     router.refresh();
   }
 
-  const input = "w-full rounded-2xl border-2 border-gray-300 bg-white px-4 py-4 text-lg focus:border-blue-600 focus:outline-none";
+  const input = "w-full rounded-xl border-2 border-line bg-card px-4 py-4 text-lg focus:border-action focus:outline-none";
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5">
       {error && (
-        <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-red-800">
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
           {error}
         </p>
       )}
