@@ -6,6 +6,7 @@ import { BOOKING_STATUS_TONE, formatMYT, formatRM } from "@sb/core";
 import { ListGroup, ListRow, NavBar, Notice, StatusBadge } from "@sb/ui";
 import { createClient } from "@/lib/supabase/server";
 import { ageOn, hasStarted } from "@/lib/age";
+import { nowISO } from "@/lib/today";
 import { BookingActions } from "./actions";
 
 type Booking = {
@@ -81,6 +82,8 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   // Once approved, the old reasons are settled: only the car still needs a person.
   const reasons = b.approved_at ? b.flag_reasons.filter((r) => r === "car_unavailable") : b.flag_reasons;
   const tsv = await getTranslations("cars.service");
+  // Overdue: how late, and the late fee if the car came back now.
+  const { data: late } = b.status === "overdue" ? await supabase.rpc("return_quote", { p_booking_id: b.id, p_returned_at: nowISO() }).single() : { data: null };
   const beforeHandover = b.status === "flagged" || b.status === "confirmed" || b.status === "pending_payment";
 
   return (
@@ -106,7 +109,14 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
             {reasons.map((r) => (t.has(`reasons.${r}`) ? t(`reasons.${r}`) : r)).join(" · ")}
           </Notice>
         )}
+        {b.status === "cancelled" && b.cancel_reason === "no_show" && <Notice tone="info">{t("noShow")}</Notice>}
         {b.status === "cancelled" && b.cancel_note && <Notice tone="info">{b.cancel_note}</Notice>}
+        {late && (
+          <Notice tone="warning">
+            <span className="block font-semibold">{tr("money.late", { h: Math.floor(late.late_minutes / 60), m: late.late_minutes % 60 })}</span>
+            {t("lateFeeSoFar", { amount: formatRM(late.late_fee_sen) })}
+          </Notice>
+        )}
 
         <ListGroup header={t("rental")}>
           <ListRow title={t("car")} value={<span dir="ltr">{b.car ? `${b.car.plate} · ${b.car.make} ${b.car.model}` : ""}</span>} href={b.car ? `/cars/${b.car.id}` : undefined} as={Link} />
