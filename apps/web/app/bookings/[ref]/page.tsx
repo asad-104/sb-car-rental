@@ -75,13 +75,20 @@ async function Booking({ params }: { params: PageProps<"/bookings/[ref]">["param
       {b.status === "flagged" && (
         <Notice tone="warning">Staff check this booking before it is confirmed, for example your documents or your licence. You can still cancel it for free.</Notice>
       )}
+      {b.status === "overdue" && (
+        <Notice tone="warning">
+          {`Your car was due back ${formatMYT(b.return_at, "EEE d MMM, HH:mm")}. After the first free hour, each started hour costs ${formatRMShort(b.late_fee_per_hour_sen)}. Please bring it back or call us.`}
+        </Notice>
+      )}
       {b.status === "cancelled" && (
         <Notice tone="info">
           {b.cancel_reason === "customer"
             ? "You cancelled this booking."
             : b.cancel_reason === "rejected"
               ? `We could not accept this booking${b.cancel_note ? `: ${b.cancel_note}` : "."}`
-              : "This booking was cancelled."}
+              : b.cancel_reason === "no_show"
+                ? "This booking was cancelled because the car was not picked up within 2 hours of the pick-up time. Nothing was charged."
+                : "This booking was cancelled."}
         </Notice>
       )}
 
@@ -89,7 +96,7 @@ async function Booking({ params }: { params: PageProps<"/bookings/[ref]">["param
         <ListRow title={`Rental, ${b.days} ${b.days === 1 ? "day" : "days"}`} value={formatRMShort(b.rental_sen)} />
         <ListRow title="Deposit, returned after the rental" value={formatRMShort(b.security_deposit_sen)} />
         {b.amount_paid_sen > 0 && <ListRow title="Paid" value={formatRMShort(b.amount_paid_sen)} />}
-        {b.status !== "cancelled" && <ListRow title="To pay in cash at pick-up" value={<span className="font-semibold text-ink">{formatRMShort(Math.max(0, due))}</span>} />}
+        {(b.status === "pending_payment" || b.status === "flagged" || b.status === "confirmed") && <ListRow title="To pay in cash at pick-up" value={<span className="font-semibold text-ink">{formatRMShort(Math.max(0, due))}</span>} />}
       </ListGroup>
 
       {(b.status === "confirmed" || b.status === "flagged") && (

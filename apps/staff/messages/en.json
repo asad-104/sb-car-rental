@@ -274,7 +274,9 @@
       "confirmEmpty": "Move booking",
       "failed": "Not saved. Check the connection and try again.",
       "done": "Booking moved to {plate}"
-    }
+    },
+    "noShow": "Cancelled automatically: not picked up within 2 hours of the pick-up time.",
+    "lateFeeSoFar": "Late fee if the car comes back now: {amount}. Call the customer."
   },
   "handover": {
     "title": "Hand over",

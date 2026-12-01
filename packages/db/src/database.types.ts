@@ -425,6 +425,9 @@ isOneToOne: false
 "late_fee_sen":
 { Args: { "p_actual": string,"p_due": string,"p_fee_per_hour_sen": number,"p_grace_min": number }; Returns: number
                            },
+"mark_overdue":
+{ Args: { "p_now"?: string }; Returns: number
+                           },
 "mark_returned":
 { Args: { "p_booking_id": string,"p_cash_collected_sen": number,"p_damage_fee_sen": number,"p_deposit_returned_sen": number,"p_fuel": Database["public"]['Enums']["fuel_level"],"p_has_damage": boolean,"p_notes"?: string,"p_odometer_km": number,"p_photo_paths": (string)[],"p_returned_at": string,"p_waive_late_fee": boolean }; Returns: undefined
                            },
@@ -433,6 +436,9 @@ isOneToOne: false
                            },
 "new_booking_ref":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"no_show_cancel":
+{ Args: { "p_now"?: string }; Returns: number
                            },
 "price_booking":
 { Args: { "p_car_id": string,"p_pickup": string,"p_return": string }; Returns: {
