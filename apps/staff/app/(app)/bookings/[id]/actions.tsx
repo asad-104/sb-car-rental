@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Check, KeyRound, X } from "lucide-react";
+import { Check, KeyRound, Undo2, X } from "lucide-react";
 import { Button, Notice, Sheet, TextField, useToast } from "@sb/ui";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,7 +11,7 @@ const REJECT_REASONS = ["docs", "licence", "age", "other"] as const;
 
 /**
  * The one decision a flagged booking needs: Approve (primary) or Reject (asks for a reason the customer can be
- * told). A confirmed booking is handed over through the handover wizard, and can be cancelled until pick-up time. Every action goes through the database's own
+ * told). A confirmed booking is handed over through the handover wizard, and can be cancelled until pick-up time. A car that is out is taken back through the return wizard. Every action goes through the database's own
  * rules; the result is confirmed with a toast and the screen refreshes.
  */
 export function BookingActions({ bookingId, status, started }: { bookingId: string; status: string; started: boolean }) {
@@ -101,6 +101,15 @@ export function BookingActions({ bookingId, status, started }: { bookingId: stri
             </Button>
           </div>
         </Sheet>
+      </div>
+    );
+  }
+  if (status === "on_rent" || status === "overdue") {
+    return (
+      <div className="flex flex-col gap-2 pb-2">
+        <Button size="lg" icon={<Undo2 className="size-5" strokeWidth={2.25} />} onClick={() => router.push(`/bookings/${bookingId}/return`)}>
+          {t("takeBack")}
+        </Button>
       </div>
     );
   }

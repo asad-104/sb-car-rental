@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Camera, Plus, X } from "lucide-react";
 import { formatRM } from "@sb/core";
 import { Button, ListGroup, ListRow, Notice, TextField, useToast } from "@sb/ui";
-import { shrinkPhoto } from "@sb/ui/shrink-photo";
+import { CloseUps, FUEL, Gauge, PhotoSlot, REQUIRED_SIDES as REQUIRED, SIDES, toPhoto, uploadInspectionPhotos, type Fuel, type Photo, type Side } from "@/components/inspection";
 import { Choices, ConfirmRow, NumberField, WizardFrame } from "@/components/wizard";
 import { createClient } from "@/lib/supabase/client";
 
@@ -24,15 +23,6 @@ export type HandoverBooking = {
 
 const STEPS = ["documents", "photos", "odometer", "fuel", "notes", "deposit", "cash", "review"] as const;
 type Step = (typeof STEPS)[number];
-
-const SIDES = ["front", "back", "left", "right", "dashboard"] as const;
-type Side = (typeof SIDES)[number];
-const REQUIRED: Side[] = ["front", "back", "left", "right"];
-
-const FUEL = ["empty", "quarter", "half", "three_quarters", "full"] as const;
-type Fuel = (typeof FUEL)[number];
-
-type Photo = { id: string; blob: Blob; url: string };
 
 /**
  * Hand over a car at the counter, one thing per screen: the documents match the person, photos of the car from
@@ -108,20 +98,16 @@ export function HandoverWizard({ booking }: { booking: HandoverBooking }) {
   async function takeSide(side: Side, files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
-    const blob = await shrinkPhoto(file);
+    const photo = await toPhoto(file);
     setSides((prev) => {
       if (prev[side]) URL.revokeObjectURL(prev[side].url);
-      return { ...prev, [side]: { id: crypto.randomUUID(), blob, url: URL.createObjectURL(blob) } };
+      return { ...prev, [side]: photo };
     });
     setError(null);
   }
   async function addExtras(files: FileList | null) {
     if (!files?.length) return;
-    const added: Photo[] = [];
-    for (const file of Array.from(files)) {
-      const blob = await shrinkPhoto(file);
-      added.push({ id: crypto.randomUUID(), blob, url: URL.createObjectURL(blob) });
-    }
+    const added = await Promise.all(Array.from(files).map(toPhoto));
     setExtras((prev) => [...prev, ...added]);
   }
   function removeExtra(id: string) {
@@ -137,18 +123,7 @@ export function HandoverWizard({ booking }: { booking: HandoverBooking }) {
     setError(null);
     const supabase = createClient();
     try {
-      // Photos are evidence: each attempt uploads under new names and nothing is overwritten or deleted.
-      const items: [string, Photo][] = [
-        ...SIDES.flatMap((s) => (sides[s] ? [[s, sides[s]] as [string, Photo]] : [])),
-        ...extras.map((p, n) => [`closeup-${n + 1}`, p] as [string, Photo]),
-      ];
-      const paths: string[] = [];
-      for (const [name, p] of items) {
-        const path = `${booking.id}/handover-${name}-${p.id.slice(0, 8)}.jpg`;
-        const { error: upErr } = await supabase.storage.from("inspections").upload(path, p.blob, { contentType: "image/jpeg" });
-        if (upErr) throw upErr;
-        paths.push(path);
-      }
+      const paths = await uploadInspectionPhotos(supabase, booking.id, "handover", sides, extras);
       const { error: rpcErr } = await supabase.rpc("hand_over", {
         p_booking_id: booking.id,
         p_documents_checked: docsOk,
@@ -248,27 +223,8 @@ export function HandoverWizard({ booking }: { booking: HandoverBooking }) {
                 />
               </li>
             ))}
-            <li>
-              <label className="ui-press ui-focus flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-(--r-cell) bg-surface-1 text-(length:--t-footnote) font-medium text-accent-ink focus-within:outline-2 focus-within:outline-accent">
-                <Plus aria-hidden className="size-6" strokeWidth={2} />
-                {t("photos.closeup")}
-                <input type="file" accept="image/*" capture="environment" multiple className="sr-only" onChange={(e) => { addExtras(e.target.files); e.target.value = ""; }} />
-              </label>
-            </li>
+            <CloseUps photos={extras} onAdd={addExtras} onRemove={removeExtra} addLabel={t("photos.closeup")} removeLabel={t("photos.remove")} />
           </ul>
-          {extras.length > 0 && (
-            <ul className="grid grid-cols-3 gap-2">
-              {extras.map((p) => (
-                <li key={p.id} className="relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- a local preview (blob URL) */}
-                  <img src={p.url} alt="" className="aspect-square w-full rounded-(--r-cell) object-cover" />
-                  <button type="button" onClick={() => removeExtra(p.id)} aria-label={t("photos.remove")} className="ui-material ui-focus absolute end-0.5 bottom-0.5 grid size-11 place-items-center rounded-full">
-                    <X aria-hidden className="size-4" strokeWidth={2.25} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
         </>
       )}
 
@@ -298,7 +254,7 @@ export function HandoverWizard({ booking }: { booking: HandoverBooking }) {
           label={(o) => (
             <span className="flex w-full items-center justify-between gap-3">
               <span>{t(`fuel.levels.${o}`)}</span>
-              <Gauge filled={FUEL.indexOf(o as Fuel)} />
+              <Gauge level={o as Fuel} />
             </span>
           )}
           selected={fuel}
@@ -416,41 +372,5 @@ export function HandoverWizard({ booking }: { booking: HandoverBooking }) {
 
       {error && <Notice>{error}</Notice>}
     </WizardFrame>
-  );
-}
-
-/** One side of the car: tap to take the photo (rear camera); tap again to retake. */
-function PhotoSlot({ label, optional, retake, photo, onPick }: {
-  label: string; optional?: string; retake: string; photo?: Photo; onPick: (f: FileList | null) => void;
-}) {
-  return (
-    <label className="ui-press ui-focus relative flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-(--r-cell) bg-surface-1 text-(length:--t-footnote) font-medium focus-within:outline-2 focus-within:outline-accent">
-      {photo ? (
-        <>
-          {/* eslint-disable-next-line @next/next/no-img-element -- a local preview (blob URL) */}
-          <img src={photo.url} alt={label} className="absolute inset-0 size-full object-cover" />
-          <span className="ui-material absolute start-1.5 top-1.5 rounded-full px-2 py-0.5 text-(length:--t-caption) font-semibold">{label}</span>
-          <span className="ui-material absolute end-1.5 bottom-1.5 rounded-full px-2 py-0.5 text-(length:--t-caption) font-semibold">{retake}</span>
-        </>
-      ) : (
-        <>
-          <Camera aria-hidden className="size-6 text-accent-ink" strokeWidth={2} />
-          <span>{label}</span>
-          {optional && <span className="text-(length:--t-caption) text-ink-3">{optional}</span>}
-        </>
-      )}
-      <input type="file" accept="image/*" capture="environment" className="sr-only" aria-label={label} onChange={(e) => { onPick(e.target.files); e.target.value = ""; }} />
-    </label>
-  );
-}
-
-/** Fuel shown as four bars, like the gauge on the dashboard. */
-function Gauge({ filled }: { filled: number }) {
-  return (
-    <span aria-hidden className="flex gap-0.5" dir="ltr">
-      {[0, 1, 2, 3].map((n) => (
-        <span key={n} className={`h-3.5 w-2 rounded-[2px] ${n < filled ? "bg-current" : "bg-ink-10"}`} />
-      ))}
-    </span>
   );
 }

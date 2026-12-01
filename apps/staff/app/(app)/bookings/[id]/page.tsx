@@ -18,6 +18,8 @@ type Booking = {
   rental_sen: number;
   security_deposit_sen: number;
   amount_paid_sen: number;
+  late_fee_sen: number;
+  damage_fee_sen: number;
   flag_reasons: string[];
   cancel_reason: string | null;
   cancel_note: string | null;
@@ -34,23 +36,24 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   const t = await getTranslations("booking");
   const tb = await getTranslations("bookingStatus");
   const th = await getTranslations("handover");
+  const tr = await getTranslations("return");
 
   const supabase = await createClient();
   const { data: b } = await supabase
     .from("bookings")
     .select(
-      "id, ref, status, pickup_at, return_at, days, rental_sen, security_deposit_sen, amount_paid_sen, flag_reasons, cancel_reason, cancel_note, customer_id, car:cars(id, plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name, phone, email)",
+      "id, ref, status, pickup_at, return_at, days, rental_sen, security_deposit_sen, amount_paid_sen, late_fee_sen, damage_fee_sen, flag_reasons, cancel_reason, cancel_note, customer_id, car:cars(id, plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name, phone, email)",
     )
     .eq("id", id)
     .returns<Booking[]>()
     .maybeSingle();
   if (!b) notFound();
 
-  const [{ data: details }, { data: docs }, { data: deposit }, { data: handover }] = await Promise.all([
+  const [{ data: details }, { data: docs }, { data: deposit }, { data: inspections }] = await Promise.all([
     supabase.from("customer_profiles").select("*").eq("user_id", b.customer_id).maybeSingle(),
     supabase.from("customer_documents").select("kind, storage_path, created_at").eq("user_id", b.customer_id).is("deleted_at", null).order("created_at", { ascending: false }),
-    supabase.from("security_deposits").select("amount_sen, method").eq("booking_id", b.id).maybeSingle(),
-    supabase.from("inspections").select("odometer_km, fuel, notes, photo_paths").eq("booking_id", b.id).eq("kind", "handover").maybeSingle(),
+    supabase.from("security_deposits").select("amount_sen, method, returned_sen, deducted_sen").eq("booking_id", b.id).maybeSingle(),
+    supabase.from("inspections").select("kind, odometer_km, fuel, has_damage, notes, photo_paths").eq("booking_id", b.id),
   ]);
 
   // Newest of each kind, opened through links that expire after 5 minutes.
@@ -69,6 +72,8 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   const phone = b.customer?.phone?.replace(/[^\d+]/g, "") ?? "";
   // Before the handover: everything still to collect. After it: what was recorded at the counter.
   const due = b.rental_sen + b.security_deposit_sen - b.amount_paid_sen;
+  const handover = inspections?.find((x) => x.kind === "handover");
+  const returned = inspections?.find((x) => x.kind === "return");
   const beforeHandover = b.status === "flagged" || b.status === "confirmed" || b.status === "pending_payment";
 
   return (
@@ -115,6 +120,20 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
             <ListRow title={th("fuel.title")} value={th(`fuel.levels.${handover.fuel}`)} />
             <ListRow title={th("review.photos")} value={<span className="ui-num">{handover.photo_paths.length}</span>} />
             {handover.notes && <ListRow title={th("review.notes")} subtitle={handover.notes} />}
+          </ListGroup>
+        )}
+
+        {returned && (
+          <ListGroup header={t("returned")}>
+            <ListRow title={th("odometer.title")} value={<span dir="ltr" className="ui-num">{returned.odometer_km.toLocaleString("en-MY")} km</span>} />
+            <ListRow title={th("fuel.title")} value={th(`fuel.levels.${returned.fuel}`)} />
+            <ListRow title={th("review.photos")} value={<span className="ui-num">{returned.photo_paths.length}</span>} />
+            <ListRow title={tr("money.damage")} value={returned.has_damage ? tr("damage.damage") : tr("damage.none")} subtitle={returned.notes ?? undefined} />
+            <ListRow title={tr("money.lateFee")} value={<span dir="ltr" className="ui-num">{formatRM(b.late_fee_sen)}</span>} />
+            {b.damage_fee_sen > 0 && <ListRow title={tr("money.damage")} value={<span dir="ltr" className="ui-num">{formatRM(b.damage_fee_sen)}</span>} />}
+            {deposit?.returned_sen != null && (
+              <ListRow title={tr("money.backTo", { method: th(`deposit.${deposit.method}`) })} value={<span dir="ltr" className="ui-num">{formatRM(deposit.returned_sen)}</span>} />
+            )}
           </ListGroup>
         )}
 
