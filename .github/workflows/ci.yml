@@ -27,6 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:secrets
       - run: pnpm check:i18n
+      - run: pnpm check:tokens
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

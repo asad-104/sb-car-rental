@@ -1,0 +1,54 @@
+/* Shared behaviours for @sb/ui components. Values come from tokens.css; nothing is hard-coded here. */
+
+/* Press: a quick scale-down on tap or click; tone change on hover only (web). */
+.ui-press {
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+.ui-press:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(var(--press-scale));
+}
+
+/* Focus: a visible ring that animates in, with a soft glow. */
+.ui-focus:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--c-accent-soft);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+/* Hairlines: drawn with inset shadows so they stay 0.5px on Retina screens. */
+.ui-hairline-b { box-shadow: inset 0 -0.5px 0 var(--c-line); }
+.ui-hairline-t { box-shadow: inset 0 0.5px 0 var(--c-line); }
+.ui-hairline { box-shadow: inset 0 0 0 0.5px var(--c-line); }
+
+/* Material: a translucent bar the content scrolls under; opaque where blur is missing or unwanted. */
+.ui-material {
+  background: var(--c-material);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ui-material { background: var(--c-bg-raised); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ui-material { background: var(--c-bg-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Numbers line up in columns everywhere. */
+.ui-num { font-variant-numeric: tabular-nums; }
+
+/* Loading placeholders: a slow fade, still under reduced motion. */
+@keyframes ui-skeleton { 50% { opacity: 0.55; } }
+.ui-skeleton { background: var(--c-ink-10); animation: ui-skeleton 1.6s var(--ease-standard) infinite; }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton { animation: none; } }
+
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+.ui-spin { animation: ui-spin 0.9s linear infinite; }
+
+/* Grouped lists: a hairline under each row's text, none under the last row. */
+.ui-row-sep { box-shadow: inset 0 -0.5px 0 var(--c-line); }
+.ui-list > li:last-child .ui-row-sep { box-shadow: none; }
