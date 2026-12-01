@@ -5,8 +5,8 @@
  * @sb/ui/ui.css and add this folder to Tailwind's sources:  @source "../../../packages/ui/src";
  * Logical properties only (ps/pe, ms/me, start/end) so Arabic RTL works. The gallery is the staff app's /design.
  */
-export { Button, BigButton, type ButtonProps, type ButtonVariant, type ButtonSize } from "./button";
-export { StatusBadge, StatusChip, Spinner, Skeleton, EmptyState } from "./feedback";
+export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from "./button";
+export { StatusBadge, Spinner, Skeleton, EmptyState, Notice } from "./feedback";
 export { ListGroup, ListRow } from "./list";
 export { NavBar } from "./nav-bar";
 export { TabBar, type TabItem } from "./tab-bar";

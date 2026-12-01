@@ -25,12 +25,12 @@
     "mismatch": "The two passwords don't match.",
     "tooShort": "Use at least 10 characters.",
     "submit": "Save password",
-    "submitting": "Saving…"
+    "submitting": "Saving…",
+    "failed": "The password was not saved. Open the invite link again, or ask the owner for a new one."
   },
   "today": {
     "title": "Today",
     "hello": "Hello, {name}",
-    "role": "Role: {role}",
     "sections": {
       "approval": "Needs approval",
       "overdue": "Overdue",
@@ -54,7 +54,9 @@
     "label": "Main"
   },
   "me": {
-    "title": "Me"
+    "title": "Me",
+    "name": "Name",
+    "role": "Role"
   },
   "status": {
     "available": "Available",
@@ -82,7 +84,9 @@
       "upcoming": "Next bookings",
       "noUpcoming": "No bookings coming up.",
       "back": "All cars",
-      "noPhoto": "No photo yet"
+      "noPhoto": "No photo yet",
+      "colour": "Colour",
+      "prices": "Prices"
     },
     "wizard": {
       "step": "Step {n} of {total}",

@@ -1,11 +1,11 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { formatRM, ringgitToSen } from "@sb/core";
-import { BigButton } from "@sb/ui";
+import { Camera, Check, X } from "lucide-react";
+import { Button, ListGroup, ListRow, Notice, TextField } from "@sb/ui";
 import { MAKES } from "@/lib/cars";
 import { createClient } from "@/lib/supabase/client";
 import { shrinkPhoto } from "./shrink-photo";
@@ -176,27 +176,29 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
   const models = useMemo(() => MAKES[d.make] ?? [], [d.make]);
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-5 px-4 py-6">
-      {/* Progress: dots, mirrored in Arabic by the logical flow. */}
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-5 px-(--margin) pt-[calc(env(safe-area-inset-top)+1rem)]">
+      {/* Progress: a bar of segments that fills in reading order (mirrored in Arabic). */}
       <div className="flex flex-col gap-3">
-        <p className="text-sm font-medium text-muted">{t("step", { n: i + 1, total: STEPS.length })}</p>
-        <ol className="flex gap-1.5" aria-hidden>
+        <div className="flex items-center justify-between">
+          <button type="button" onClick={back} disabled={busy} className="ui-focus -ms-2 min-h-11 rounded-(--r-control) px-2 text-(length:--t-body) text-accent disabled:opacity-40">
+            {i === 0 ? t("cancel") : t("back")}
+          </button>
+          <p className="ui-num text-(length:--t-footnote) text-ink-2">{t("step", { n: i + 1, total: STEPS.length })}</p>
+        </div>
+        <ol className="flex gap-1" aria-hidden>
           {STEPS.map((s, n) => (
-            <li key={s} className={`h-1.5 flex-1 rounded-full ${n <= i ? "bg-ink" : "bg-line"}`} />
+            <li key={s} className={`h-1 flex-1 rounded-full transition-colors duration-(--dur-base) ${n <= i ? "bg-accent" : "bg-ink-10"}`} />
           ))}
         </ol>
-        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="pt-2 text-(length:--t-title1) leading-tight font-bold tracking-(--tracking-title)">{title}</h1>
       </div>
 
       <div className="flex flex-1 flex-col gap-4">
         {step === "photos" && (
           <>
-            <p className="text-muted">{t("photos.help")}</p>
-            <label className="flex min-h-16 cursor-pointer items-center justify-center gap-3 rounded-xl bg-ink px-6 text-lg font-semibold text-bg active:opacity-90">
-              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
-                <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
-                <circle cx="12" cy="13" r="3.5" />
-              </svg>
+            <p className="text-(length:--t-body) text-ink-2">{t("photos.help")}</p>
+            <label className="ui-press ui-focus flex min-h-[3.25rem] cursor-pointer items-center justify-center gap-2 rounded-(--r-cell) bg-contrast px-6 text-(length:--t-body) font-semibold text-on-contrast focus-within:outline-2 focus-within:outline-accent">
+              <Camera aria-hidden className="size-5" strokeWidth={2} />
               {t("photos.take")}
               <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
             </label>
@@ -204,19 +206,18 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
               <ul className="grid grid-cols-3 gap-2">
                 {d.photos.map((p, n) => (
                   <li key={p.id} className="relative">
-                    <img src={p.url} alt="" className="aspect-square w-full rounded-lg object-cover" />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a local preview (blob URL) */}
+                    <img src={p.url} alt="" className="aspect-square w-full rounded-(--r-cell) object-cover" />
                     {n === 0 && (
-                      <span className="absolute start-1.5 top-1.5 rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-bg">{t("photos.cover")}</span>
+                      <span className="ui-material absolute start-1.5 top-1.5 rounded-full px-2 py-0.5 text-(length:--t-caption) font-semibold">{t("photos.cover")}</span>
                     )}
                     <button
                       type="button"
                       onClick={() => removePhoto(p.id)}
                       aria-label={t("photos.remove")}
-                      className="absolute end-1 bottom-1 grid size-11 place-items-center rounded-full bg-card/90 ring-1 ring-line"
+                      className="ui-material ui-focus absolute end-0.5 bottom-0.5 grid size-11 place-items-center rounded-full"
                     >
-                      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                        <path d="M6 6l12 12M18 6 6 18" />
-                      </svg>
+                      <X aria-hidden className="size-4" strokeWidth={2.25} />
                     </button>
                   </li>
                 ))}
@@ -237,7 +238,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
                   : choose({ make: o, otherMake: false, model: "", otherModel: false })
               }
             />
-            {d.otherMake && <TextField label={t("make.other")} value={d.make} autoFocus onChange={(v) => set({ make: v })} />}
+            {d.otherMake && <TextField label={t("make.other")} value={d.make} autoFocus maxLength={40} onChange={(e) => set({ make: e.target.value })} />}
           </>
         )}
 
@@ -252,7 +253,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
               />
             )}
             {(d.otherModel || models.length === 0) && (
-              <TextField label={t("model.typeIt")} value={d.model} autoFocus onChange={(v) => set({ model: v })} />
+              <TextField label={t("model.typeIt")} value={d.model} autoFocus maxLength={60} onChange={(e) => set({ model: e.target.value })} />
             )}
           </>
         )}
@@ -263,7 +264,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
 
         {step === "plate" && (
           <>
-            <p className="text-muted">{t("plate.help")}</p>
+            <p className="text-(length:--t-body) text-ink-2">{t("plate.help")}</p>
             <input
               value={d.plate}
               onChange={(e) => set({ plate: tidyPlate(e.target.value) })}
@@ -274,7 +275,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
               maxLength={12}
               dir="ltr"
               aria-label={t("plate.title")}
-              className="min-h-20 w-full rounded-xl border-2 border-line bg-card px-4 text-center text-4xl font-semibold tracking-widest uppercase focus:border-action focus:outline-none"
+              className="ui-focus ui-hairline min-h-20 w-full rounded-(--r-cell) bg-surface-1 px-4 text-center text-(length:--t-large-title) font-bold tracking-widest uppercase"
             />
           </>
         )}
@@ -295,68 +296,58 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
 
         {(step === "rate" || step === "deposit" || step === "lateFee") && (
           <>
-            <p className="text-muted">{t(`${step}.help`)}</p>
-            <MoneyField
-              label={title}
-              value={d[step]}
-              onChange={(v) => set({ [step]: v } as Partial<Draft>)}
-            />
-            {step === "rate" && hint && <p className="text-sm text-muted">{t("rate.suggested", { model: d.model })}</p>}
+            <p className="text-(length:--t-body) text-ink-2">{t(`${step}.help`)}</p>
+            <MoneyField label={title} value={d[step]} onChange={(v) => set({ [step]: v } as Partial<Draft>)} />
+            {step === "rate" && hint && <p className="text-(length:--t-footnote) text-ink-2">{t("rate.suggested", { model: d.model })}</p>}
           </>
         )}
 
         {step === "review" && (
-          <dl className="divide-y divide-line rounded-xl bg-card ring-1 ring-line">
-            {d.photos[0] && <img src={d.photos[0].url} alt="" className="aspect-[4/3] w-full rounded-t-xl object-cover" />}
-            {([
-              [t("review.car"), `${d.make.trim()} ${d.model.trim()}, ${d.year}`],
-              [t("plate.title"), d.plate.trim()],
-              [tc("detail.gearbox"), d.transmission === "auto" ? tc("detail.auto") : tc("detail.manual")],
-              [tc("detail.seats"), String(d.seats)],
-              [tc("detail.dailyRate"), formatRM(toSen(d.rate) ?? 0)],
-              [tc("detail.deposit"), formatRM(toSen(d.deposit) ?? 0)],
-              [tc("detail.lateFee"), formatRM(toSen(d.lateFee) ?? 0)],
-            ] as [string, string][]).map(([k, v], n) => (
-              <div key={k + n} className="flex min-h-12 items-center justify-between gap-4 px-4 py-2">
-                <dt className="text-muted">{k}</dt>
-                <dd className="text-end font-medium" dir="ltr">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <>
+            {d.photos[0] && (
+              // eslint-disable-next-line @next/next/no-img-element -- a local preview (blob URL)
+              <img src={d.photos[0].url} alt="" className="aspect-[4/3] w-full rounded-(--r-group) object-cover" />
+            )}
+            <ListGroup>
+              <ListRow title={t("review.car")} value={`${d.make.trim()} ${d.model.trim()}, ${d.year}`} />
+              <ListRow title={t("plate.title")} value={<span dir="ltr">{d.plate.trim()}</span>} />
+              <ListRow title={tc("detail.gearbox")} value={d.transmission === "auto" ? tc("detail.auto") : tc("detail.manual")} />
+              <ListRow title={tc("detail.seats")} value={d.seats} />
+            </ListGroup>
+            <ListGroup>
+              <ListRow title={tc("detail.dailyRate")} value={<span dir="ltr">{formatRM(toSen(d.rate) ?? 0)}</span>} />
+              <ListRow title={tc("detail.deposit")} value={<span dir="ltr">{formatRM(toSen(d.deposit) ?? 0)}</span>} />
+              <ListRow title={tc("detail.lateFee")} value={<span dir="ltr">{formatRM(toSen(d.lateFee) ?? 0)}</span>} />
+            </ListGroup>
+          </>
         )}
 
-        {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-900 ring-1 ring-red-200">
-            {error}
-          </p>
-        )}
+        {error && <Notice>{error}</Notice>}
       </div>
 
-      {/* Back and the one main action, always at the same place above the tab bar. */}
-      <div className="sticky bottom-24 grid grid-cols-[auto_1fr] gap-3 bg-bg pt-2">
-        <button type="button" onClick={back} disabled={busy} className="min-h-16 rounded-xl bg-card px-5 text-lg font-semibold ring-2 ring-line active:bg-surface">
-          {i === 0 ? t("cancel") : t("back")}
-        </button>
+      {/* The one main action, pinned above the tab bar within thumb reach. */}
+      <div className="sticky bottom-[calc(3.25rem+env(safe-area-inset-bottom)+0.75rem)] bg-bg pt-2 pb-1">
         {step === "review" ? (
-          <BigButton variant="primary" onClick={save} disabled={busy}>
+          <Button size="lg" onClick={save} loading={busy}>
             {busy ? t("review.adding") : t("review.add")}
-          </BigButton>
+          </Button>
         ) : (
-          <BigButton variant="primary" onClick={next}>
+          <Button size="lg" onClick={next}>
             {t("next")}
-          </BigButton>
+          </Button>
         )}
       </div>
     </main>
   );
 }
 
+/** Big single-choice buttons: one tap answers the question and moves on; the chosen one carries a tick. */
 function Choices({ options, label, selected, onChoose, cols = 2 }: {
   options: string[]; label: (o: string) => string; selected: string | null; onChoose: (o: string) => void; cols?: 1 | 2 | 3;
 }) {
   const grid = cols === 1 ? "grid-cols-1" : cols === 3 ? "grid-cols-3" : "grid-cols-2";
   return (
-    <div className={`grid gap-3 ${grid}`} role="radiogroup">
+    <div className={`grid gap-2 ${grid}`} role="radiogroup">
       {options.map((o) => {
         const on = o === selected;
         return (
@@ -366,8 +357,11 @@ function Choices({ options, label, selected, onChoose, cols = 2 }: {
             role="radio"
             aria-checked={on}
             onClick={() => onChoose(o)}
-            className={`min-h-16 rounded-xl px-3 text-lg font-semibold ring-2 ${on ? "bg-ink text-bg ring-ink" : "bg-card ring-line active:bg-surface"}`}
+            className={`ui-press ui-focus relative flex min-h-14 items-center justify-center gap-2 rounded-(--r-cell) px-3 text-(length:--t-body) font-semibold ${
+              on ? "bg-accent-soft text-accent-ink shadow-[inset_0_0_0_2px_var(--c-accent)]" : "bg-surface-1 text-ink"
+            }`}
           >
+            {on && <Check aria-hidden className="size-4" strokeWidth={2.5} />}
             {label(o)}
           </button>
         );
@@ -376,32 +370,17 @@ function Choices({ options, label, selected, onChoose, cols = 2 }: {
   );
 }
 
-function TextField({ label, value, onChange, autoFocus }: { label: string; value: string; onChange: (v: string) => void; autoFocus?: boolean }) {
-  return (
-    <label className="flex flex-col gap-2">
-      <span className="font-medium">{label}</span>
-      <input
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        autoFocus={autoFocus}
-        maxLength={60}
-        className="min-h-14 w-full rounded-xl border-2 border-line bg-card px-4 text-lg focus:border-action focus:outline-none"
-      />
-    </label>
-  );
-}
-
 function MoneyField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
-    <label className="flex items-center gap-3 rounded-xl border-2 border-line bg-card px-4 focus-within:border-action" dir="ltr">
-      <span className="text-2xl font-semibold text-muted">RM</span>
+    <label dir="ltr" className="ui-hairline flex items-center gap-3 rounded-(--r-cell) bg-surface-1 px-4 focus-within:shadow-[inset_0_0_0_2px_var(--c-accent)]">
+      <span className="text-(length:--t-title2) font-semibold text-ink-3">RM</span>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ""))}
         inputMode="decimal"
         autoFocus
         aria-label={label}
-        className="min-h-20 w-full bg-transparent text-4xl font-semibold focus:outline-none"
+        className="ui-num min-h-20 w-full bg-transparent text-(length:--t-large-title) font-bold outline-none"
       />
     </label>
   );

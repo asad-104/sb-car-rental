@@ -1,10 +1,11 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Car, Plus } from "lucide-react";
 import { CAR_STATUSES, CAR_STATUS_TONE, type CarStatus } from "@sb/core";
-import { StatusChip } from "@sb/ui";
+import { EmptyState, ListGroup, ListRow, NavBar, StatusBadge } from "@sb/ui";
 import { carPhotoUrl } from "@/lib/cars";
 import { createClient } from "@/lib/supabase/server";
+import { StatusFilter } from "./status-filter";
 
 export default async function CarsPage({ searchParams }: PageProps<"/cars">) {
   const t = await getTranslations("cars");
@@ -23,83 +24,73 @@ export default async function CarsPage({ searchParams }: PageProps<"/cars">) {
   if (error) throw error;
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-5 px-4 py-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+    <>
+      <NavBar
+        title={t("title")}
+        trailing={
+          <Link href="/cars/new" aria-label={t("add")} className="ui-focus grid size-11 place-items-center rounded-full text-accent">
+            <Plus className="size-6" strokeWidth={2} />
+          </Link>
+        }
+      />
+      <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-(--margin)">
+        <Link
+          href="/cars/new"
+          className="ui-press ui-focus flex min-h-[3.25rem] items-center justify-center gap-2 rounded-(--r-cell) bg-accent px-6 text-(length:--t-body) font-semibold text-on-accent"
+        >
+          <Plus aria-hidden className="size-5" strokeWidth={2.25} />
+          {t("add")}
+        </Link>
 
-      <Link
-        href="/cars/new"
-        className="flex min-h-16 items-center justify-center gap-3 rounded-xl bg-action px-6 text-lg font-semibold text-action-ink active:bg-action-press"
-      >
-        <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-        {t("add")}
-      </Link>
+        <StatusFilter
+          label={t("title")}
+          value={filter ?? "all"}
+          options={[{ value: "all", label: t("all") }, ...CAR_STATUSES.map((s) => ({ value: s, label: ts(s) }))]}
+        />
 
-      {/* Filter chips: one tap, the choice stays in the URL. */}
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={t("title")}>
-        {[null, ...CAR_STATUSES].map((s) => {
-          const on = s === filter;
-          return (
-            <Link
-              key={s ?? "all"}
-              href={s ? `/cars?status=${s}` : "/cars"}
-              aria-current={on ? "true" : undefined}
-              className={`min-h-11 shrink-0 rounded-full px-4 py-2.5 text-base font-medium ring-1 ${
-                on ? "bg-ink text-bg ring-ink" : "bg-card ring-line"
-              }`}
-            >
-              {s ? ts(s) : t("all")}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {cars.length === 0 ? (
-        <p className="rounded-xl bg-card p-4 ring-1 ring-line">{filter ? t("emptyFilter") : t("empty")}</p>
-      ) : (
-        <ul className="grid grid-cols-2 gap-3">
-          {cars.map((car) => (
-            <li key={car.id}>
-              <Link
+        {cars.length === 0 ? (
+          <div className="rounded-(--r-group) bg-surface-1">
+            <EmptyState icon={<Car />} title={filter ? t("emptyFilter") : t("empty")} />
+          </div>
+        ) : (
+          <ListGroup>
+            {cars.map((car) => (
+              <ListRow
+                key={car.id}
                 href={`/cars/${car.id}`}
-                className={`flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-line active:bg-surface ${car.is_active ? "" : "opacity-60"}`}
-              >
-                <div className="aspect-[4/3] bg-surface">
-                  {car.cover_photo_path ? (
-                    <img src={carPhotoUrl(car.cover_photo_path)} alt="" className="size-full object-cover" loading="lazy" />
-                  ) : (
-                    <CarGlyph />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col gap-1.5 p-3">
-                  <span className="text-lg font-semibold tracking-wide" dir="ltr">
+                as={Link}
+                leading={<Thumb path={car.cover_photo_path} />}
+                title={
+                  <span dir="ltr" className="font-semibold tracking-wide">
                     {car.plate}
                   </span>
-                  <span className="text-sm text-muted">
-                    {car.make} {car.model}
-                  </span>
-                  <span className="mt-auto pt-1">
-                    {car.is_active ? (
-                      <StatusChip tone={CAR_STATUS_TONE[car.status]} label={ts(car.status)} />
-                    ) : (
-                      <StatusChip tone="grey" label={t("retired")} />
-                    )}
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+                }
+                subtitle={`${car.make} ${car.model}`}
+                value={
+                  car.is_active ? (
+                    <StatusBadge tone={CAR_STATUS_TONE[car.status]} label={ts(car.status)} />
+                  ) : (
+                    <StatusBadge tone="grey" label={t("retired")} />
+                  )
+                }
+              />
+            ))}
+          </ListGroup>
+        )}
+      </main>
+    </>
   );
 }
 
-function CarGlyph() {
+function Thumb({ path }: { path: string | null }) {
   return (
-    <svg viewBox="0 0 24 24" className="m-auto h-full w-1/3 text-muted/60" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M5 16v2M19 16v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6M3 13h18v3H3zM7 13.5h.01M17 13.5h.01" />
-    </svg>
+    <span className="grid h-11 w-14 place-items-center overflow-hidden rounded-(--r-control) bg-surface-3 text-ink-3">
+      {path ? (
+        // eslint-disable-next-line @next/next/no-img-element -- storage URL, shrunk on upload
+        <img src={carPhotoUrl(path)} alt="" className="size-full object-cover" loading="lazy" />
+      ) : (
+        <Car aria-hidden className="size-5" strokeWidth={1.5} />
+      )}
+    </span>
   );
 }

@@ -20,8 +20,6 @@ export function StatusBadge({ tone, label }: { tone: StatusTone; label: string }
   );
 }
 
-/** Kept for screens written before the design system. */
-export const StatusChip = StatusBadge;
 
 export function Spinner({ className = "size-4" }: { className?: string }) {
   return (
@@ -46,5 +44,20 @@ export function EmptyState({ icon, title, message, action }: { icon?: ReactNode;
       {message && <p className="max-w-xs text-(length:--t-subhead) text-ink-2">{message}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
+  );
+}
+
+const NOTICE: Record<"error" | "warning" | "info", string> = {
+  error: "bg-st-red-soft text-st-red",
+  warning: "bg-st-amber-soft text-st-amber",
+  info: "bg-accent-soft text-accent-ink",
+};
+
+/** An inline message in plain words: an error that stays until fixed, a warning, or a note. */
+export function Notice({ tone = "error", children }: { tone?: "error" | "warning" | "info"; children: ReactNode }) {
+  return (
+    <p role={tone === "error" ? "alert" : "status"} className={`rounded-(--r-cell) px-4 py-3 text-(length:--t-subhead) ${NOTICE[tone]}`}>
+      {children}
+    </p>
   );
 }
