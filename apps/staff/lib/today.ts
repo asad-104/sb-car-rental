@@ -9,3 +9,8 @@ export function todayMYT(now = Date.now()) {
     end: fromMYTParts(y, m, d + 1, 0, 0).toISOString(),
   };
 }
+
+/** The current instant, for server components (kept out of render code so the purity lint stays meaningful). */
+export function nowISO() {
+  return new Date().toISOString();
+}

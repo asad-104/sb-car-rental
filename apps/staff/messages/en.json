@@ -225,9 +225,11 @@
         "reject": "Booking rejected",
         "cancel": "Booking cancelled"
       },
-      "handOver": "Hand over car"
+      "handOver": "Hand over car",
+      "takeBack": "Take car back"
     },
-    "handedOver": "Handed over"
+    "handedOver": "Handed over",
+    "returned": "Returned"
   },
   "handover": {
     "title": "Hand over",
@@ -323,6 +325,61 @@
       "confirm": "Hand over car",
       "saving": "Saving…",
       "notes": "Notes"
+    }
+  },
+  "return": {
+    "done": "{ref} returned",
+    "photos": {
+      "title": "Photos of the car",
+      "help": "The same four sides as at pick-up (shown faded). Add close-ups of anything new."
+    },
+    "odometer": {
+      "title": "Odometer",
+      "help": "At pick-up: {km} km. Type what the dashboard shows now.",
+      "lower": "That is lower than at pick-up ({km} km). Check it again.",
+      "driven": "{km} km driven"
+    },
+    "fuel": {
+      "title": "Fuel",
+      "help": "At pick-up: {level}."
+    },
+    "damage": {
+      "title": "Any new damage?",
+      "none": "No new damage",
+      "damage": "New damage",
+      "need": "Choose whether there is new damage.",
+      "chargeHelp": "What the customer pays for it. It comes out of the deposit first. Leave 0 if the cost is not known yet.",
+      "charge": "Damage charge",
+      "chargeInvalid": "Type an amount in ringgit, like 150 or 85.50.",
+      "what": "What is damaged",
+      "describe": "Describe the damage in a few words."
+    },
+    "money": {
+      "title": "Settle the deposit",
+      "collect": "Collect in cash",
+      "giveBack": "Give back",
+      "lateFee": "Late fee",
+      "onTime": "On time",
+      "inGrace": "{h} h {m} min late, within the free hour",
+      "late": "{h} h {m} min late",
+      "damage": "Damage",
+      "depositHeld": "Deposit held ({method})",
+      "fromDeposit": "Taken from the deposit",
+      "waive": "Waive the late fee",
+      "waiveHelp": "Admins only. The customer pays no late fee.",
+      "waived": "Waived",
+      "gaveBack": "I gave back {amount} in cash",
+      "sentBack": "I sent {amount} back by bank transfer",
+      "received": "I received {amount} in cash",
+      "need": "Confirm the money was given back and received.",
+      "backTo": "Deposit back ({method})",
+      "collected": "Collected in cash"
+    },
+    "review": {
+      "title": "Check and take back",
+      "confirm": "Take car back",
+      "help": "After this the booking is closed and the car is available again.",
+      "helpDamaged": "After this the booking is closed and the car goes to maintenance until it is repaired."
     }
   }
 }
