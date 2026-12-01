@@ -1,18 +1,81 @@
 import { getTranslations } from "next-intl/server";
+import { CalendarCheck } from "lucide-react";
+import { BOOKING_STATUS_TONE, formatMYT } from "@sb/core";
+import { EmptyState, ListGroup, ListRow, NavBar, StatusBadge } from "@sb/ui";
 import { requireStaff } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { todayMYT } from "@/lib/today";
 
-// "Today" home. The live board (approvals, pick-ups, returns, overdue) is Phase 1 task 7.
+type Row = {
+  id: string;
+  ref: string;
+  status: "pending_payment" | "flagged" | "confirmed" | "on_rent" | "overdue" | "returned" | "closed" | "cancelled";
+  pickup_at: string;
+  return_at: string;
+  car: { plate: string; make: string; model: string } | null;
+  customer: { full_name: string | null } | null;
+};
+
+/**
+ * Today: what needs a person now. Every list comes from the bookings table (real data only); a list with nothing
+ * in it is left out, and a quiet day says so. Live updates arrive with Realtime in a later step.
+ */
 export default async function TodayPage() {
   const user = await requireStaff();
-  const t = await getTranslations();
+  const t = await getTranslations("today");
+  const tb = await getTranslations("bookingStatus");
+
+  const { label: todayLabel, start, end } = todayMYT();
+
+  const supabase = await createClient();
+  const select = "id, ref, status, pickup_at, return_at, car:cars(plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name)";
+  const [approval, overdue, pickups, returns] = await Promise.all([
+    supabase.from("bookings").select(select).eq("status", "flagged").order("pickup_at").returns<Row[]>(),
+    supabase.from("bookings").select(select).eq("status", "overdue").order("return_at").returns<Row[]>(),
+    supabase.from("bookings").select(select).eq("status", "confirmed").gte("pickup_at", start).lt("pickup_at", end).order("pickup_at").returns<Row[]>(),
+    supabase.from("bookings").select(select).eq("status", "on_rent").gte("return_at", start).lt("return_at", end).order("return_at").returns<Row[]>(),
+  ]);
+
+  const sections = [
+    { key: "approval", rows: approval.data ?? [], time: (r: Row) => r.pickup_at },
+    { key: "overdue", rows: overdue.data ?? [], time: (r: Row) => r.return_at },
+    { key: "pickups", rows: pickups.data ?? [], time: (r: Row) => r.pickup_at },
+    { key: "returns", rows: returns.data ?? [], time: (r: Row) => r.return_at },
+  ] as const;
+  const anything = sections.some((s) => s.rows.length > 0);
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 px-4 py-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold tracking-tight">{t("today.title")}</h1>
-        <p className="text-lg">{t("today.hello", { name: user.name })}</p>
-      </header>
-      <p className="rounded-xl bg-card p-4 ring-1 ring-line">{t("today.comingSoon")}</p>
-    </main>
+    <>
+      <NavBar title={t("title")} />
+      <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-(--margin)">
+        <p className="text-(length:--t-subhead) text-ink-2">
+          {t("hello", { name: user.name })} · <span className="ui-num">{todayLabel}</span>
+        </p>
+        {anything ? (
+          sections
+            .filter((s) => s.rows.length > 0)
+            .map((s) => (
+              <ListGroup key={s.key} header={`${t(`sections.${s.key}`)} · ${s.rows.length}`}>
+                {s.rows.map((r) => (
+                  <ListRow
+                    key={r.id}
+                    title={r.customer?.full_name || r.ref}
+                    subtitle={
+                      <span dir="ltr" className="ui-num">
+                        {formatMYT(s.time(r), "HH:mm")} · {r.car?.plate} · {r.car?.make} {r.car?.model}
+                      </span>
+                    }
+                    value={<StatusBadge tone={BOOKING_STATUS_TONE[r.status]} label={tb(r.status)} />}
+                  />
+                ))}
+              </ListGroup>
+            ))
+        ) : (
+          <div className="rounded-(--r-group) bg-surface-1">
+            <EmptyState icon={<CalendarCheck />} title={t("quiet.title")} message={t("quiet.message")} />
+          </div>
+        )}
+      </main>
+    </>
   );
 }

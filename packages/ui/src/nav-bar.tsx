@@ -38,7 +38,7 @@ export function NavBar({ title, leading, trailing, large = true }: { title: stri
         </div>
       </header>
       {large && (
-        <div ref={sentinel} className="mx-auto max-w-2xl px-(--margin) pt-1 pb-2">
+        <div ref={sentinel} className="mx-auto w-full max-w-2xl px-(--margin) pt-1 pb-2">
           <p role="heading" aria-level={1} className="text-(length:--t-large-title) leading-tight font-bold tracking-(--tracking-title)">
             {title}
           </p>

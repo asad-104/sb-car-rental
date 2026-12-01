@@ -1,5 +1,24 @@
 /* Shared behaviours for @sb/ui components. Values come from tokens.css; nothing is hard-coded here. */
 
+/* Page basics for every app on the design system. */
+html {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-gutter: stable;
+  background: var(--c-bg-base);
+  color: var(--c-text);
+}
+
+html[lang="ar"] {
+  font-family: var(--font-arabic-stack);
+}
+
+body {
+  font-size: var(--t-body);
+}
+
+
 /* Press: a quick scale-down on tap or click; tone change on hover only (web). */
 .ui-press {
   transition:

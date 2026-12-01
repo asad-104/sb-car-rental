@@ -7,9 +7,9 @@ export const metadata: Metadata = { title: "My account" };
 
 export default function AccountPage() {
   return (
-    <main className="tw:mx-auto tw:flex tw:w-full tw:max-w-md tw:flex-1 tw:flex-col tw:gap-6 tw:px-4 tw:py-12">
-      <h1 className="tw:text-2xl tw:font-bold">My account</h1>
-      <Suspense fallback={<p className="tw:text-gray-500">Loading…</p>}>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-12">
+      <h1 className="text-2xl font-bold">My account</h1>
+      <Suspense fallback={<p className="text-gray-500">Loading…</p>}>
         <AccountDetails />
       </Suspense>
     </main>
@@ -30,14 +30,14 @@ async function AccountDetails() {
 
   return (
     <>
-      <dl className="tw:grid tw:grid-cols-[auto_1fr] tw:gap-x-4 tw:gap-y-2">
-        <dt className="tw:text-gray-500">Name</dt>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+        <dt className="text-gray-500">Name</dt>
         <dd>{profile?.full_name ?? "—"}</dd>
-        <dt className="tw:text-gray-500">Email</dt>
+        <dt className="text-gray-500">Email</dt>
         <dd>{profile?.email}</dd>
       </dl>
       <form action={signOut}>
-        <button className="tw:w-full tw:rounded-xl tw:border tw:border-gray-300 tw:px-4 tw:py-3 tw:font-semibold">Sign out</button>
+        <button className="w-full rounded-xl border border-gray-300 px-4 py-3 font-semibold">Sign out</button>
       </form>
     </>
   );

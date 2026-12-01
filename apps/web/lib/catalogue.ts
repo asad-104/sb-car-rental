@@ -2,7 +2,6 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@sb/db";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase/env";
-import { standInFor, type Photo } from "./stand-ins";
 
 export type CatalogueCar = Database["public"]["Views"]["car_catalogue"]["Row"];
 export type AvailableCar = Database["public"]["Functions"]["search_available_cars"]["Returns"][number];
@@ -18,13 +17,11 @@ export function carPhotoUrl(path: string): string {
   return `${SUPABASE_URL}/storage/v1/object/public/car-photos/${path}`;
 }
 
-/** The car's own cover photo, else a stand-in of the same model, else null. */
+export type Photo = { src: string; alt: string };
+
+/** The car's own cover photo (uploaded by staff), or null. No stock photos stand in for a real car. */
 export function photoFor(car: { make: string | null; model: string | null; cover_photo_path: string | null }): Photo | null {
-  if (car.cover_photo_path) {
-    const src = carPhotoUrl(car.cover_photo_path);
-    return { src, srcSet: undefined, width: 1280, height: 853, alt: `${car.make} ${car.model}`, source: "client" };
-  }
-  return standInFor(car.make, car.model);
+  return car.cover_photo_path ? { src: carPhotoUrl(car.cover_photo_path), alt: `${car.make} ${car.model}` } : null;
 }
 
 /** One row per model: the cheapest daily rate and deposit, seats and gearbox. */
@@ -35,7 +32,7 @@ export type ModelRow = {
   transmission: "auto" | "manual";
   dailyRateSen: number;
   depositSen: number;
-  photo: Photo;
+  photo: Photo | null;
 };
 
 export async function getFleetModels(limit = 6): Promise<ModelRow[]> {
@@ -51,7 +48,6 @@ export async function getFleetModels(limit = 6): Promise<ModelRow[]> {
     const key = `${car.make} ${car.model}`.toLowerCase();
     if (byModel.has(key)) continue; // already have the cheapest of this model
     const photo = photoFor(car);
-    if (!photo) continue; // a model with no photo of any kind is searchable but not shown here
     byModel.set(key, {
       key: key.replace(/[^a-z0-9]+/g, "-"),
       name: `${car.make} ${car.model}`,

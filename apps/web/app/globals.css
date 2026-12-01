@@ -1,16 +1,11 @@
-@import "tailwindcss" prefix(tw);
+@import "tailwindcss";
+@import "@sb/ui/tokens.css";
+@import "@sb/ui/theme.css";
+@import "@sb/ui/ui.css";
 @source "../../../packages/ui/src";
-/* Tailwind runs with the tw: prefix (tw:flex, tw:text-2xl) so its utilities never share a name with the design kit's
-   classes (column spans and starts, grid, card ...), which the customer pages use. */
 
-/* The design system lives in public/assets (tasteskill kit, unlayered, so it wins over Tailwind's layers).
-   Tailwind utilities map onto the kit's palette so app screens share its colours and font. */
-@theme inline {
-  --color-background: var(--p-bg);
-  --color-surface: var(--p-surface);
-  --color-foreground: var(--p-ink);
-  --color-muted: var(--p-muted);
-  --color-action: var(--p-action);
-  --color-action-ink: var(--p-action-ink);
-  --font-sans: var(--font-text);
-}
+/*
+ * Design system: apple-grade-ui (.claude/skills/apple-grade-ui). Every colour, size, radius and duration comes
+ * from packages/ui/tokens/tokens.json; `pnpm check:tokens` fails on raw values in this app.
+ * The customer site is English only; logical utilities (ps/pe, start/end) are still the rule.
+ */

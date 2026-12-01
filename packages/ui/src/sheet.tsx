@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 type Detent = "medium" | "large";
 const HEIGHT: Record<Detent, number> = { medium: 0.5, large: 0.92 };
@@ -19,6 +20,9 @@ export function Sheet({ open, onClose, title, children, detents = ["medium", "la
   const [detent, setDetent] = useState<Detent>(first);
   const [drag, setDrag] = useState<number | null>(null); // px the sheet is pulled down from its detent
   const start = useRef({ y: 0, t: 0 });
+  // Rendered into <body>: an ancestor with a backdrop filter (a translucent bar) would otherwise trap the sheet.
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useEffect(() => setHost(document.body), []);
 
   useEffect(() => {
     if (open) {
@@ -64,8 +68,9 @@ export function Sheet({ open, onClose, title, children, detents = ["medium", "la
   const rest = (HEIGHT.large - HEIGHT[detent]) * 100; // dvh below the large position
   const offset = open ? Math.max(drag ?? 0, -40) : 0;
 
-  return (
-    <div aria-hidden={!open} className={`fixed inset-0 z-40 ${open ? "" : "pointer-events-none"}`}>
+  if (!host) return null;
+  return createPortal(
+    <div aria-hidden={!open} inert={!open} className={`fixed inset-0 z-40 ${open ? "" : "pointer-events-none"}`}>
       <button
         type="button"
         tabIndex={-1}
@@ -98,6 +103,7 @@ export function Sheet({ open, onClose, title, children, detents = ["medium", "la
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain px-(--margin) pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
       </div>
-    </div>
+    </div>,
+    host,
   );
 }

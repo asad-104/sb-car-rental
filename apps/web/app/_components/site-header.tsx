@@ -1,93 +1,52 @@
-/* eslint-disable @next/next/no-img-element */
-import { PAGE_PHOTOS } from "@/lib/stand-ins";
+"use client";
 
-const CHEV = (
-  <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-    <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+import Link from "next/link";
+import { useState } from "react";
+import { Menu } from "lucide-react";
+import { ListGroup, ListRow, Sheet } from "@sb/ui";
 
-/** nav-mega (tasteskill): fixed opaque bar; the "Cars" word opens a panel. Links point at the home page's sections. */
-export function SiteHeader({ base = "" }: { base?: "" | "/" }) {
-  const to = (id: string) => `${base}#${id}`;
-  const photo = PAGE_PHOTOS.stepPickup;
+const LINKS = [
+  { href: "/#cars", label: "Cars" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#questions", label: "Questions" },
+];
+
+/** Global nav: a slim translucent bar the page scrolls under. On phones the links move into a sheet. */
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="nav">
-      <div className="wrap nav__bar">
-        <a className="skip-link" href="#top">
-          Skip to content
-        </a>
-        <a className="nav__logo" href={base || "#top"}>
+    <header className="ui-material ui-hairline-b sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-13 max-w-5xl items-center gap-6 px-(--margin) md:px-6">
+        <Link href="/" className="ui-focus me-auto rounded-(--r-control) text-(length:--td-lg) font-semibold tracking-(--tracking-title)">
           SB Car Rental
-        </a>
-        <nav className="nav__links" aria-label="Main">
-          <div className="nav__item">
-            <a className="nav__link" href={to("cars")}>
-              Cars {CHEV}
-            </a>
-            <div className="nav__menu">
-              <div className="wrap grid">
-                <div className="menu-col span-3">
-                  <p className="t-label">Cars</p>
-                  <a href={to("cars")}>
-                    Daily prices<span>Every model, per 24 hours</span>
-                  </a>
-                  <a href={to("book")}>
-                    Free cars for your dates<span>Search by pick-up time</span>
-                  </a>
-                </div>
-                <div className="menu-col span-3">
-                  <p className="t-label">Renting</p>
-                  <a href={to("steps")}>
-                    Rent a car in 3 steps<span>Book, pick up, return</span>
-                  </a>
-                  <a href={to("rules")}>
-                    Passport, licence and cash<span>What we check before you drive</span>
-                  </a>
-                  <a href={to("questions")}>
-                    Questions<span>Deposits, late returns, cancelling</span>
-                  </a>
-                </div>
-                <a className="menu-card span-3 start-10" href={to("book")}>
-                  <div className="panel">
-                    <img className="frame__img" src={photo.src} alt={photo.alt} data-source="stand-in" data-subject="road" />
-                  </div>
-                  <span className="t-card">Free cars for your dates</span>
-                  <span className="t-small muted">The counter is open 24 hours</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="nav__item">
-            <a className="nav__link" href={to("steps")}>
-              Steps
-            </a>
-          </div>
-          <div className="nav__item">
-            <a className="nav__link" href={to("rules")}>
-              Rules
-            </a>
-          </div>
-          <div className="nav__item">
-            <a className="nav__link" href={to("questions")}>
-              Questions
-            </a>
-          </div>
-        </nav>
-        <div className="nav__actions">
-          <a className="nav__link" href="/account">
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="ui-focus rounded-(--r-control) text-(length:--td-chrome) text-ink-2 transition-colors duration-(--dur-fast) hover:text-ink">
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/account" className="ui-focus rounded-(--r-control) text-(length:--td-chrome) text-ink-2 transition-colors duration-(--dur-fast) hover:text-ink">
             Sign in
-          </a>
-          <a className="btn btn--primary" href={to("book")}>
-            Find a car
-          </a>
-        </div>
-        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          </Link>
+        </nav>
+        <Link
+          href="/#book"
+          className="ui-press ui-focus inline-flex min-h-9 items-center rounded-full bg-accent px-4 text-(length:--td-chrome) font-semibold text-on-accent"
+        >
+          Find a car
+        </Link>
+        <button type="button" onClick={() => setOpen(true)} aria-label="Menu" className="ui-focus -me-2 grid size-11 place-items-center rounded-full md:hidden">
+          <Menu className="size-5" strokeWidth={1.75} />
         </button>
       </div>
+      <Sheet open={open} onClose={() => setOpen(false)} title="Menu" detents={["medium"]}>
+        <ListGroup>
+          {[...LINKS, { href: "/account", label: "Sign in" }].map((l) => (
+            <ListRow key={l.href} title={l.label} href={l.href} as={Link} />
+          ))}
+        </ListGroup>
+      </Sheet>
     </header>
   );
 }
