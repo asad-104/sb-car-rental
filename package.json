@@ -17,7 +17,9 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local --schema public > packages/db/src/database.types.ts",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "tokens": "pnpm --filter @sb/ui tokens",
+    "check:tokens": "node scripts/check-tokens.mjs"
   },
   "devDependencies": {
     "supabase": "3.4.0",

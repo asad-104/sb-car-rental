@@ -1,0 +1,192 @@
+/* GENERATED from packages/ui/tokens/tokens.json by `pnpm tokens`. Do not edit by hand. */
+:root {
+  --c-bg-base: #f2f2f5;
+  --c-bg-raised: #ffffff;
+  --c-bg-sunken: #e8e8ed;
+  --c-surface-1: #ffffff;
+  --c-surface-2: #f7f7fa;
+  --c-surface-3: #eeeef2;
+  --c-text: #16161a;
+  --c-text-secondary: #5c5c66;
+  --c-text-tertiary: #8b8b94;
+  --c-accent: #1f5fd1;
+  --c-accent-ink: #1a54bd;
+  --c-on-accent: #ffffff;
+  --c-accent-soft: #e4edfc;
+  --c-contrast: #16161a;
+  --c-on-contrast: #ffffff;
+  --c-status-green: #16794a;
+  --c-status-green-soft: #e1f3e8;
+  --c-status-blue: #1f5fd1;
+  --c-status-blue-soft: #e4edfc;
+  --c-status-orange: #a8510f;
+  --c-status-orange-soft: #fbeadc;
+  --c-status-red: #c0262d;
+  --c-status-red-soft: #fbe3e3;
+  --c-status-amber: #8a5d00;
+  --c-status-amber-soft: #fbf0d4;
+  --c-status-grey: #5c5c66;
+  --c-status-grey-soft: #ececf0;
+  --c-brand: #c2501b;
+  --c-brand-ink: #a8451a;
+  --c-control-thumb: #ffffff;
+  --c-ink-100: rgb(22 22 26 / 1);
+  --c-ink-80: rgb(22 22 26 / 0.8);
+  --c-ink-40: rgb(22 22 26 / 0.4);
+  --c-ink-20: rgb(22 22 26 / 0.2);
+  --c-ink-10: rgb(22 22 26 / 0.1);
+  --c-ink-4: rgb(22 22 26 / 0.04);
+  --c-line: rgb(22 22 26 / 0.14);
+  --c-pressed: rgb(22 22 26 / 0.06);
+  --c-material: color-mix(in oklab, var(--c-bg-raised) 78%, transparent);
+  color-scheme: light;
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-arabic-stack: var(--font-arabic), -apple-system, system-ui, sans-serif;
+  --t-caption2: 0.625rem;
+  --t-caption: 0.75rem;
+  --t-footnote: 0.8125rem;
+  --t-subhead: 0.9375rem;
+  --t-body: 1.0625rem;
+  --t-title3: 1.25rem;
+  --t-title2: 1.375rem;
+  --t-title1: 1.75rem;
+  --t-large-title: 2.125rem;
+  --td-xs: 0.75rem;
+  --td-chrome: 0.8125rem;
+  --td-sm: 0.875rem;
+  --td-base: 1rem;
+  --td-lg: 1.125rem;
+  --td-xl: 1.5rem;
+  --td-2xl: 2rem;
+  --td-3xl: 3rem;
+  --td-4xl: 4rem;
+  --tracking-title: -0.01em;
+  --tracking-display: -0.025em;
+  --space: 4px;
+  --margin: 16px;
+  --r-control: 8px;
+  --r-cell: 12px;
+  --r-group: 14px;
+  --r-card: 20px;
+  --r-tile: 24px;
+  --shadow-1: 0 0.5px 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.04);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.04);
+  --shadow-3: 0 2px 4px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.10), 0 24px 64px rgb(0 0 0 / 0.08);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-panel: 280ms;
+  --dur-route: 280ms;
+  --dur-emphasized: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: linear(0, 0.0229, 0.0789, 0.1533, 0.2362, 0.3209, 0.4031, 0.4803, 0.5511, 0.6147, 0.6712, 0.7208, 0.7639, 0.8011, 0.833, 0.8602, 0.8833, 0.9028, 0.9192, 0.933, 0.9445, 0.9542, 0.9622, 0.9688, 0.9744, 0.9789, 0.9827, 0.9858, 0.9884, 0.9905, 0.9922, 0.9936, 0.9948, 0.9958, 0.9966, 0.9972, 0.9977, 0.9981, 0.9985, 0.9988, 1);
+  --dur-spring: 735ms;
+  --ease-spring-soft: linear(0, 0.0207, 0.0734, 0.1466, 0.2313, 0.3208, 0.4102, 0.4959, 0.5758, 0.6484, 0.7131, 0.7698, 0.8185, 0.8598, 0.8943, 0.9226, 0.9455, 0.9637, 0.9779, 0.9888, 0.9968, 1.0026, 1.0065, 1.009, 1.0105, 1.011, 1.011, 1.0106, 1.0099, 1.009, 1.008, 1.007, 1.006, 1.0051, 1.0042, 1.0035, 1.0028, 1.0022, 1.0017, 1.0013, 1);
+  --dur-spring-soft: 618ms;
+  --ease-spring-bounce: linear(0, 0.0293, 0.1034, 0.2047, 0.3193, 0.4368, 0.55, 0.6538, 0.7453, 0.8232, 0.8874, 0.9383, 0.9773, 1.0057, 1.0252, 1.0375, 1.0439, 1.046, 1.0449, 1.0416, 1.0371, 1.0318, 1.0264, 1.0212, 1.0164, 1.0121, 1.0084, 1.0054, 1.003, 1.0012, 0.9998, 0.9989, 0.9983, 0.998, 0.9979, 0.9979, 0.9981, 0.9983, 0.9985, 0.9988, 1);
+  --dur-spring-bounce: 819ms;
+  --press-scale: 0.97;
+  --touch-min: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg-base: #0b0b0d;
+    --c-bg-raised: #161618;
+    --c-bg-sunken: #060607;
+    --c-surface-1: #1b1b1e;
+    --c-surface-2: #232327;
+    --c-surface-3: #2c2c31;
+    --c-text: #f3f3f5;
+    --c-text-secondary: #a6a6b0;
+    --c-text-tertiary: #73737c;
+    --c-accent: #2f6be0;
+    --c-accent-ink: #7aa8ff;
+    --c-on-accent: #ffffff;
+    --c-accent-soft: #182640;
+    --c-contrast: #f3f3f5;
+    --c-on-contrast: #16161a;
+    --c-status-green: #5fd394;
+    --c-status-green-soft: #14301f;
+    --c-status-blue: #7aa8ff;
+    --c-status-blue-soft: #182640;
+    --c-status-orange: #f5a462;
+    --c-status-orange-soft: #3a2312;
+    --c-status-red: #ff8a85;
+    --c-status-red-soft: #3d1a1b;
+    --c-status-amber: #f2c45a;
+    --c-status-amber-soft: #33280f;
+    --c-status-grey: #a6a6b0;
+    --c-status-grey-soft: #2a2a2f;
+    --c-brand: #e0713c;
+    --c-brand-ink: #f08a57;
+    --c-control-thumb: #5c5c63;
+    --c-ink-100: rgb(243 243 245 / 1);
+    --c-ink-80: rgb(243 243 245 / 0.8);
+    --c-ink-40: rgb(243 243 245 / 0.4);
+    --c-ink-20: rgb(243 243 245 / 0.2);
+    --c-ink-15: rgb(243 243 245 / 0.15);
+    --c-ink-10: rgb(243 243 245 / 0.1);
+    --c-ink-4: rgb(243 243 245 / 0.04);
+    --c-line: rgb(243 243 245 / 0.18);
+    --c-pressed: rgb(243 243 245 / 0.1);
+    --c-material: color-mix(in oklab, var(--c-bg-raised) 72%, transparent);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --c-bg-base: #0b0b0d;
+  --c-bg-raised: #161618;
+  --c-bg-sunken: #060607;
+  --c-surface-1: #1b1b1e;
+  --c-surface-2: #232327;
+  --c-surface-3: #2c2c31;
+  --c-text: #f3f3f5;
+  --c-text-secondary: #a6a6b0;
+  --c-text-tertiary: #73737c;
+  --c-accent: #2f6be0;
+  --c-accent-ink: #7aa8ff;
+  --c-on-accent: #ffffff;
+  --c-accent-soft: #182640;
+  --c-contrast: #f3f3f5;
+  --c-on-contrast: #16161a;
+  --c-status-green: #5fd394;
+  --c-status-green-soft: #14301f;
+  --c-status-blue: #7aa8ff;
+  --c-status-blue-soft: #182640;
+  --c-status-orange: #f5a462;
+  --c-status-orange-soft: #3a2312;
+  --c-status-red: #ff8a85;
+  --c-status-red-soft: #3d1a1b;
+  --c-status-amber: #f2c45a;
+  --c-status-amber-soft: #33280f;
+  --c-status-grey: #a6a6b0;
+  --c-status-grey-soft: #2a2a2f;
+  --c-brand: #e0713c;
+  --c-brand-ink: #f08a57;
+  --c-control-thumb: #5c5c63;
+  --c-ink-100: rgb(243 243 245 / 1);
+  --c-ink-80: rgb(243 243 245 / 0.8);
+  --c-ink-40: rgb(243 243 245 / 0.4);
+  --c-ink-20: rgb(243 243 245 / 0.2);
+  --c-ink-15: rgb(243 243 245 / 0.15);
+  --c-ink-10: rgb(243 243 245 / 0.1);
+  --c-ink-4: rgb(243 243 245 / 0.04);
+  --c-line: rgb(243 243 245 / 0.18);
+  --c-pressed: rgb(243 243 245 / 0.1);
+  --c-material: color-mix(in oklab, var(--c-bg-raised) 72%, transparent);
+  color-scheme: dark;
+}
+
+/* Reduced motion: movement becomes instant; opacity changes stay short. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms; --dur-base: 0ms; --dur-panel: 0ms; --dur-route: 0ms; --dur-emphasized: 0ms;
+    --dur-spring: 0ms; --dur-spring-soft: 0ms; --dur-spring-bounce: 0ms; --press-scale: 1;
+  }
+}
+
+/* Reduced transparency: materials become opaque. */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --c-material: var(--c-bg-raised); }
+}

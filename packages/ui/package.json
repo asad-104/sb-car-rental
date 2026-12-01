@@ -4,13 +4,21 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.tsx"
+    ".": "./src/index.tsx",
+    "./tokens.css": "./src/tokens.css",
+    "./tokens": "./src/tokens.ts",
+    "./spring": "./src/spring.ts",
+    "./contrast": "./src/contrast.ts",
+    "./ui.css": "./src/ui.css"
   },
   "scripts": {
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "tokens": "node tokens/build.ts"
   },
   "dependencies": {
-    "@sb/core": "workspace:*"
+    "@sb/core": "workspace:*",
+    "lucide-react": "1.85.0"
   },
   "peerDependencies": {
     "react": "^19"
@@ -19,6 +27,7 @@
     "@sb/tsconfig": "workspace:*",
     "@types/react": "^19",
     "react": "19.3.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.2"
   }
 }
