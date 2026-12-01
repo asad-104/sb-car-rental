@@ -49,21 +49,21 @@ export function LoginForm() {
     router.refresh();
   }
 
-  const input = "w-full rounded-xl border border-gray-300 px-4 py-3 text-lg focus:outline-2 focus:outline-blue-600";
-  const button = "w-full rounded-xl bg-blue-700 px-4 py-3 text-lg font-semibold text-white disabled:bg-blue-300";
+  const input = "tw:w-full tw:rounded-xl tw:border tw:border-gray-300 tw:px-4 tw:py-3 tw:text-lg tw:focus:outline-2 tw:focus:outline-blue-600";
+  const button = "tw:w-full tw:rounded-xl tw:bg-blue-700 tw:px-4 tw:py-3 tw:text-lg tw:font-semibold tw:text-white tw:disabled:bg-blue-300";
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="tw:flex tw:flex-col tw:gap-4">
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
+        <p role="alert" className="tw:rounded-xl tw:bg-red-50 tw:px-4 tw:py-3 tw:text-red-800">
           {error}
         </p>
       )}
 
       {step === "email" ? (
-        <form onSubmit={sendLink} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-2">
-            <span className="font-medium">Email</span>
+        <form onSubmit={sendLink} className="tw:flex tw:flex-col tw:gap-4">
+          <label className="tw:flex tw:flex-col tw:gap-2">
+            <span className="tw:font-medium">Email</span>
             <input
               className={input}
               type="email"
@@ -79,14 +79,14 @@ export function LoginForm() {
           </button>
         </form>
       ) : (
-        <form onSubmit={verifyCode} className="flex flex-col gap-4">
+        <form onSubmit={verifyCode} className="tw:flex tw:flex-col tw:gap-4">
           <p>
             We sent an email to <strong>{email}</strong>. Tap the link in it, or type the 6-digit code here.
           </p>
-          <label className="flex flex-col gap-2">
-            <span className="font-medium">Code</span>
+          <label className="tw:flex tw:flex-col tw:gap-2">
+            <span className="tw:font-medium">Code</span>
             <input
-              className={`${input} tracking-[0.5em]`}
+              className={`${input} tw:tracking-[0.5em]`}
               inputMode="numeric"
               autoComplete="one-time-code"
               pattern="[0-9]{6}"
@@ -99,7 +99,7 @@ export function LoginForm() {
           <button className={button} disabled={busy || code.length !== 6}>
             {busy ? "Checking…" : "Sign in"}
           </button>
-          <button type="button" className="text-blue-700 underline" onClick={() => setStep("email")}>
+          <button type="button" className="tw:text-blue-700 tw:underline" onClick={() => setStep("email")}>
             Use a different email
           </button>
         </form>

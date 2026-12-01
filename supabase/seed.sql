@@ -38,3 +38,15 @@ begin
   end loop;
 end;
 $$;
+
+-- Demo cars (local only). Prices in sen: 12000 = RM 120.
+insert into public.cars (plate, make, model, year, transmission, seats, colour,
+                         daily_rate_sen, security_deposit_sen, late_fee_per_hour_sen, odometer_km)
+values
+  ('VKA 1201', 'Perodua', 'Myvi',   2023, 'auto',   5, 'White',  12000, 20000, 1500, 18200),
+  ('WTB 3380', 'Perodua', 'Axia',   2024, 'auto',   5, 'Red',     9000, 15000, 1000,  6400),
+  ('BQP 772',  'Proton',  'Saga',   2021, 'manual', 5, 'Silver',  8500, 15000, 1000, 52100),
+  ('VJH 5521', 'Proton',  'X50',    2023, 'auto',   5, 'Grey',   19000, 30000, 2500, 21900),
+  ('WVF 9034', 'Honda',   'City',   2022, 'auto',   5, 'Blue',   16000, 30000, 2000, 33400),
+  ('VMN 4410', 'Toyota',  'Veloz',  2023, 'auto',   7, 'Black',  22000, 40000, 3000, 14800),
+  ('BRS 2207', 'Perodua', 'Alza',   2022, 'auto',   7, 'White',  17000, 30000, 2000, 40250);

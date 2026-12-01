@@ -6,6 +6,7 @@ import {
   CAR_STATUS_TONE,
   formatMYT,
   formatRM,
+  formatRMShort,
   fromMYTParts,
   isStaffRole,
   ringgitToSen,
@@ -52,5 +53,13 @@ describe("status maps", () => {
     expect(isStaffRole("admin")).toBe(true);
     expect(isStaffRole("customer")).toBe(false);
     expect(isStaffRole(undefined)).toBe(false);
+  });
+});
+
+describe("formatRMShort", () => {
+  it("drops .00 on whole ringgit and keeps sen otherwise", () => {
+    expect(formatRMShort(12000)).toBe("RM 120");
+    expect(formatRMShort(8550)).toBe("RM 85.50");
+    expect(formatRMShort(123400)).toBe("RM 1,234");
   });
 });
