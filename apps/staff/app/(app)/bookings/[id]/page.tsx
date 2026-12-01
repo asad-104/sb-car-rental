@@ -33,6 +33,7 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const t = await getTranslations("booking");
   const tb = await getTranslations("bookingStatus");
+  const th = await getTranslations("handover");
 
   const supabase = await createClient();
   const { data: b } = await supabase
@@ -45,9 +46,11 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
     .maybeSingle();
   if (!b) notFound();
 
-  const [{ data: details }, { data: docs }] = await Promise.all([
+  const [{ data: details }, { data: docs }, { data: deposit }, { data: handover }] = await Promise.all([
     supabase.from("customer_profiles").select("*").eq("user_id", b.customer_id).maybeSingle(),
     supabase.from("customer_documents").select("kind, storage_path, created_at").eq("user_id", b.customer_id).is("deleted_at", null).order("created_at", { ascending: false }),
+    supabase.from("security_deposits").select("amount_sen, method").eq("booking_id", b.id).maybeSingle(),
+    supabase.from("inspections").select("odometer_km, fuel, notes, photo_paths").eq("booking_id", b.id).eq("kind", "handover").maybeSingle(),
   ]);
 
   // Newest of each kind, opened through links that expire after 5 minutes.
@@ -64,7 +67,9 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   ).filter((p) => p.url);
 
   const phone = b.customer?.phone?.replace(/[^\d+]/g, "") ?? "";
+  // Before the handover: everything still to collect. After it: what was recorded at the counter.
   const due = b.rental_sen + b.security_deposit_sen - b.amount_paid_sen;
+  const beforeHandover = b.status === "flagged" || b.status === "confirmed" || b.status === "pending_payment";
 
   return (
     <>
@@ -95,8 +100,23 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
           <ListRow title={t("car")} value={<span dir="ltr">{b.car ? `${b.car.plate} · ${b.car.make} ${b.car.model}` : ""}</span>} href={b.car ? `/cars/${b.car.id}` : undefined} as={Link} />
           <ListRow title={t("pickup")} value={<span dir="ltr" className="ui-num">{formatMYT(b.pickup_at, "EEE d MMM, HH:mm")}</span>} />
           <ListRow title={t("return")} value={<span dir="ltr" className="ui-num">{formatMYT(b.return_at, "EEE d MMM, HH:mm")}</span>} />
-          <ListRow title={t("toCollect")} value={<span dir="ltr" className="font-semibold text-ink">{formatRM(Math.max(0, due))}</span>} />
+          {beforeHandover && <ListRow title={t("toCollect")} value={<span dir="ltr" className="font-semibold text-ink">{formatRM(Math.max(0, due))}</span>} />}
         </ListGroup>
+
+        {handover && (
+          <ListGroup header={t("handedOver")}>
+            {deposit && (
+              <ListRow
+                title={th("review.deposit", { method: th(`deposit.${deposit.method}`) })}
+                value={<span dir="ltr" className="ui-num">{formatRM(deposit.amount_sen)}</span>}
+              />
+            )}
+            <ListRow title={th("odometer.title")} value={<span dir="ltr" className="ui-num">{handover.odometer_km.toLocaleString("en-MY")} km</span>} />
+            <ListRow title={th("fuel.title")} value={th(`fuel.levels.${handover.fuel}`)} />
+            <ListRow title={th("review.photos")} value={<span className="ui-num">{handover.photo_paths.length}</span>} />
+            {handover.notes && <ListRow title={th("review.notes")} subtitle={handover.notes} />}
+          </ListGroup>
+        )}
 
         {phone && (
           <div className="grid grid-cols-2 gap-2">

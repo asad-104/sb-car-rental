@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const SCAN = ["apps/staff/app", "apps/staff/lib", "apps/web/app", "apps/web/lib", "packages/ui/src"];
+const SCAN = ["apps/staff/app", "apps/staff/components", "apps/staff/lib", "apps/web/app", "apps/web/lib", "packages/ui/src"];
 const SKIP_FILES = new Set(["packages/ui/src/tokens.css", "packages/ui/src/tokens.ts"]);
 
 // Screens may not opt out: every screen is on the design system (parts 1 to 3).

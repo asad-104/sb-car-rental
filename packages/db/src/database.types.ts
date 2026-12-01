@@ -159,6 +159,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"cash_movements": {
+                  Row: {
+                    "amount_sen": number,"at": string,"booking_id": string | null,"direction": Database["public"]['Enums']["cash_direction"],"id": number,"method": Database["public"]['Enums']["money_method"],"note": string | null,"reason": Database["public"]['Enums']["cash_reason"],"staff_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_sen": number,"at"?: string,"booking_id"?: string | null,"direction": Database["public"]['Enums']["cash_direction"],"id"?: never,"method"?: Database["public"]['Enums']["money_method"],"note"?: string | null,"reason": Database["public"]['Enums']["cash_reason"],"staff_id"?: string | null
+                  }
+                  Update: {
+                    "amount_sen"?: number,"at"?: string,"booking_id"?: string | null,"direction"?: Database["public"]['Enums']["cash_direction"],"id"?: never,"method"?: Database["public"]['Enums']["money_method"],"note"?: string | null,"reason"?: Database["public"]['Enums']["cash_reason"],"staff_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "cash_movements_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "cash_movements_staff_id_fkey"
+      columns: ["staff_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"customer_documents": {
                   Row: {
                     "created_at": string,"deleted_at": string | null,"id": string,"kind": Database["public"]['Enums']["doc_kind"],"storage_path": string,"user_id": string
@@ -199,6 +225,32 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"inspections": {
+                  Row: {
+                    "booking_id": string,"created_at": string,"created_by": string | null,"fuel": Database["public"]['Enums']["fuel_level"],"has_damage": boolean,"id": string,"kind": Database["public"]['Enums']["inspection_kind"],"notes": string | null,"odometer_km": number,"photo_paths": (string)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "booking_id": string,"created_at"?: string,"created_by"?: string | null,"fuel": Database["public"]['Enums']["fuel_level"],"has_damage"?: boolean,"id"?: string,"kind": Database["public"]['Enums']["inspection_kind"],"notes"?: string | null,"odometer_km": number,"photo_paths"?: (string)[]
+                  }
+                  Update: {
+                    "booking_id"?: string,"created_at"?: string,"created_by"?: string | null,"fuel"?: Database["public"]['Enums']["fuel_level"],"has_damage"?: boolean,"id"?: string,"kind"?: Database["public"]['Enums']["inspection_kind"],"notes"?: string | null,"odometer_km"?: number,"photo_paths"?: (string)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inspections_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "inspections_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"email": string | null,"full_name": string | null,"id": string,"is_active": boolean,"locale": Database["public"]['Enums']["app_locale"],"phone": string | null,"role": Database["public"]['Enums']["app_role"],"updated_at": string
@@ -212,6 +264,38 @@ isOneToOne: true
                   }
                   Relationships: [
                     
+                  ]
+                },"security_deposits": {
+                  Row: {
+                    "amount_sen": number,"booking_id": string,"deducted_sen": number | null,"deduction_reason": string | null,"id": string,"method": Database["public"]['Enums']["money_method"],"returned_at": string | null,"returned_by": string | null,"returned_sen": number | null,"taken_at": string,"taken_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_sen": number,"booking_id": string,"deducted_sen"?: number | null,"deduction_reason"?: string | null,"id"?: string,"method": Database["public"]['Enums']["money_method"],"returned_at"?: string | null,"returned_by"?: string | null,"returned_sen"?: number | null,"taken_at"?: string,"taken_by"?: string | null
+                  }
+                  Update: {
+                    "amount_sen"?: number,"booking_id"?: string,"deducted_sen"?: number | null,"deduction_reason"?: string | null,"id"?: string,"method"?: Database["public"]['Enums']["money_method"],"returned_at"?: string | null,"returned_by"?: string | null,"returned_sen"?: number | null,"taken_at"?: string,"taken_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "security_deposits_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: true
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "security_deposits_returned_by_fkey"
+      columns: ["returned_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "security_deposits_taken_by_fkey"
+      columns: ["taken_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"settings": {
                   Row: {
@@ -275,6 +359,9 @@ isOneToOne: false
                            },
 "evaluate_auto_approval":
 { Args: { "p_customer": string,"p_pickup": string,"p_return": string }; Returns: (string)[]
+                           },
+"hand_over":
+{ Args: { "p_booking_id": string,"p_cash_received_sen": number,"p_deposit_method": Database["public"]['Enums']["money_method"],"p_documents_checked": boolean,"p_fuel": Database["public"]['Enums']["fuel_level"],"p_notes"?: string,"p_odometer_km": number,"p_photo_paths": (string)[] }; Returns: undefined
                            },
 "is_admin_mfa":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -345,7 +432,7 @@ isOneToOne: false
       } }
           }
           Enums: {
-            "app_locale": "en"|"ar","app_role": "customer"|"staff"|"admin","booking_status": "pending_payment"|"flagged"|"confirmed"|"on_rent"|"overdue"|"returned"|"closed"|"cancelled","cancel_reason": "no_show"|"customer"|"staff"|"rejected"|"payment_timeout","car_status": "available"|"on_rent"|"maintenance","doc_kind": "passport"|"licence_front"|"licence_back"|"idp","payment_method": "cash"|"online","payment_status": "unpaid"|"deposit_paid"|"paid"|"refund_due"|"refunded","transmission": "auto"|"manual"
+            "app_locale": "en"|"ar","app_role": "customer"|"staff"|"admin","booking_status": "pending_payment"|"flagged"|"confirmed"|"on_rent"|"overdue"|"returned"|"closed"|"cancelled","cancel_reason": "no_show"|"customer"|"staff"|"rejected"|"payment_timeout","car_status": "available"|"on_rent"|"maintenance","cash_direction": "in"|"out","cash_reason": "rental"|"deposit_taken"|"deposit_returned"|"late_fee"|"damage"|"float_adjust","doc_kind": "passport"|"licence_front"|"licence_back"|"idp","fuel_level": "empty"|"quarter"|"half"|"three_quarters"|"full","inspection_kind": "handover"|"return","money_method": "cash"|"transfer","payment_method": "cash"|"online","payment_status": "unpaid"|"deposit_paid"|"paid"|"refund_due"|"refunded","transmission": "auto"|"manual"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -461,7 +548,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "app_locale": ["en", "ar"],"app_role": ["customer", "staff", "admin"],"booking_status": ["pending_payment", "flagged", "confirmed", "on_rent", "overdue", "returned", "closed", "cancelled"],"cancel_reason": ["no_show", "customer", "staff", "rejected", "payment_timeout"],"car_status": ["available", "on_rent", "maintenance"],"doc_kind": ["passport", "licence_front", "licence_back", "idp"],"payment_method": ["cash", "online"],"payment_status": ["unpaid", "deposit_paid", "paid", "refund_due", "refunded"],"transmission": ["auto", "manual"]
+            "app_locale": ["en", "ar"],"app_role": ["customer", "staff", "admin"],"booking_status": ["pending_payment", "flagged", "confirmed", "on_rent", "overdue", "returned", "closed", "cancelled"],"cancel_reason": ["no_show", "customer", "staff", "rejected", "payment_timeout"],"car_status": ["available", "on_rent", "maintenance"],"cash_direction": ["in", "out"],"cash_reason": ["rental", "deposit_taken", "deposit_returned", "late_fee", "damage", "float_adjust"],"doc_kind": ["passport", "licence_front", "licence_back", "idp"],"fuel_level": ["empty", "quarter", "half", "three_quarters", "full"],"inspection_kind": ["handover", "return"],"money_method": ["cash", "transfer"],"payment_method": ["cash", "online"],"payment_status": ["unpaid", "deposit_paid", "paid", "refund_due", "refunded"],"transmission": ["auto", "manual"]
           }
         }
 } as const
