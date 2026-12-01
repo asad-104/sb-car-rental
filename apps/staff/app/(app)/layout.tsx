@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { ToastProvider } from "@sb/ui";
 import { requireStaff } from "@/lib/auth";
 import { AppTabBar } from "./tab-bar";
 
@@ -6,10 +7,11 @@ import { AppTabBar } from "./tab-bar";
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   await requireStaff();
   const t = await getTranslations("nav");
+  const tc = await getTranslations("common");
   return (
-    <>
+    <ToastProvider closeLabel={tc("close")}>
       <div className="flex flex-1 flex-col pb-[calc(3.25rem+env(safe-area-inset-bottom)+1.5rem)]">{children}</div>
       <AppTabBar navLabel={t("label")} labels={{ today: t("today"), cars: t("cars"), me: t("me") }} />
-    </>
+    </ToastProvider>
   );
 }

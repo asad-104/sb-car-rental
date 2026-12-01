@@ -34,6 +34,7 @@ type Row = {
   late_fee_per_hour_sen: number;
   amount_paid_sen: number;
   cancel_reason: string | null;
+  cancel_note: string | null;
   car: { make: string; model: string } | null;
 };
 
@@ -44,7 +45,7 @@ async function Booking({ params }: { params: PageProps<"/bookings/[ref]">["param
   const supabase = await createClient();
   const { data: b } = await supabase
     .from("bookings")
-    .select("id, ref, status, pickup_at, return_at, days, rental_sen, security_deposit_sen, late_fee_per_hour_sen, amount_paid_sen, cancel_reason, car:car_catalogue(make, model)")
+    .select("id, ref, status, pickup_at, return_at, days, rental_sen, security_deposit_sen, late_fee_per_hour_sen, amount_paid_sen, cancel_reason, cancel_note, car:car_catalogue(make, model)")
     .eq("ref", ref)
     .returns<Row[]>()
     .maybeSingle();
@@ -74,7 +75,15 @@ async function Booking({ params }: { params: PageProps<"/bookings/[ref]">["param
       {b.status === "flagged" && (
         <Notice tone="warning">Staff check this booking before it is confirmed, for example your documents or your licence. You can still cancel it for free.</Notice>
       )}
-      {b.status === "cancelled" && <Notice tone="info">{b.cancel_reason === "customer" ? "You cancelled this booking." : "This booking was cancelled."}</Notice>}
+      {b.status === "cancelled" && (
+        <Notice tone="info">
+          {b.cancel_reason === "customer"
+            ? "You cancelled this booking."
+            : b.cancel_reason === "rejected"
+              ? `We could not accept this booking${b.cancel_note ? `: ${b.cancel_note}` : "."}`
+              : "This booking was cancelled."}
+        </Notice>
+      )}
 
       <ListGroup header="Money">
         <ListRow title={`Rental, ${b.days} ${b.days === 1 ? "day" : "days"}`} value={formatRMShort(b.rental_sen)} />

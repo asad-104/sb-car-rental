@@ -5,7 +5,8 @@
     "loading": "Loading…",
     "language": "Language",
     "english": "English",
-    "arabic": "العربية"
+    "arabic": "العربية",
+    "close": "Close"
   },
   "login": {
     "title": "Staff sign in",
@@ -159,5 +160,71 @@
     "returned": "Returned",
     "closed": "Closed",
     "cancelled": "Cancelled"
+  },
+  "booking": {
+    "back": "Today",
+    "why": "Needs a person because:",
+    "rental": "Rental",
+    "car": "Car",
+    "pickup": "Pick-up",
+    "return": "Return",
+    "toCollect": "To collect in cash",
+    "call": "Call",
+    "customer": "Customer",
+    "phone": "Phone",
+    "none": "Not given",
+    "passportNo": "Passport number",
+    "nationality": "Passport from",
+    "age": "Age at pick-up",
+    "passportExpiry": "Passport expires",
+    "licenceExpiry": "Licence expires",
+    "licenceFrom": "Licence from",
+    "abroad": "Abroad",
+    "malaysia": "Malaysia",
+    "noDetails": "No details given yet",
+    "documents": "Documents (links last 5 minutes)",
+    "noDocuments": "No documents uploaded yet.",
+    "docs": {
+      "passport": "Passport",
+      "licence_front": "Licence, front",
+      "licence_back": "Licence, back",
+      "idp": "International Driving Permit"
+    },
+    "reasons": {
+      "missing_details": "no details given",
+      "manual_mode": "manual approval is on",
+      "blocked": "customer is blocked",
+      "missing_passport": "no passport photo",
+      "missing_licence": "no licence photo",
+      "underage": "under 18 at pick-up",
+      "passport_expires": "passport ends before the return",
+      "licence_expires": "licence ends before the return",
+      "foreign_licence_no_idp": "licence from abroad without an IDP"
+    },
+    "actions": {
+      "approve": "Approve booking",
+      "reject": "Reject",
+      "rejectTitle": "Why reject this booking?",
+      "rejectConfirm": "Reject booking",
+      "cancel": "Cancel booking",
+      "cancelTitle": "Cancel this booking?",
+      "cancelConfirm": "Cancel the booking",
+      "note": "Note (optional)",
+      "noteHint": "The customer can be told this.",
+      "pickReason": "Choose a reason.",
+      "writeReason": "Write the reason in the note.",
+      "failed": "Not saved. Check the connection and try again.",
+      "reasons": {
+        "docs": "Documents unclear or missing",
+        "licence": "Licence not accepted",
+        "age": "Customer too young",
+        "other": "Other reason"
+      },
+      "done": {
+        "approve": "Booking approved",
+        "reject": "Booking rejected",
+        "cancel": "Booking cancelled"
+      }
+    }
   }
 }

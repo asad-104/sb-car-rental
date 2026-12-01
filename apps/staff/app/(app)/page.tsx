@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CalendarCheck } from "lucide-react";
 import { BOOKING_STATUS_TONE, formatMYT } from "@sb/core";
@@ -37,10 +38,11 @@ export default async function TodayPage() {
   ]);
 
   const sections = [
-    { key: "approval", rows: approval.data ?? [], time: (r: Row) => r.pickup_at },
-    { key: "overdue", rows: overdue.data ?? [], time: (r: Row) => r.return_at },
-    { key: "pickups", rows: pickups.data ?? [], time: (r: Row) => r.pickup_at },
-    { key: "returns", rows: returns.data ?? [], time: (r: Row) => r.return_at },
+    // Approvals and overdue cars can be on any day, so they show the date; today's lists show the time only.
+    { key: "approval", rows: approval.data ?? [], time: (r: Row) => r.pickup_at, pattern: "EEE d MMM, HH:mm" },
+    { key: "overdue", rows: overdue.data ?? [], time: (r: Row) => r.return_at, pattern: "EEE d MMM, HH:mm" },
+    { key: "pickups", rows: pickups.data ?? [], time: (r: Row) => r.pickup_at, pattern: "HH:mm" },
+    { key: "returns", rows: returns.data ?? [], time: (r: Row) => r.return_at, pattern: "HH:mm" },
   ] as const;
   const anything = sections.some((s) => s.rows.length > 0);
 
@@ -59,10 +61,12 @@ export default async function TodayPage() {
                 {s.rows.map((r) => (
                   <ListRow
                     key={r.id}
+                    href={`/bookings/${r.id}`}
+                    as={Link}
                     title={r.customer?.full_name || r.ref}
                     subtitle={
                       <span dir="ltr" className="ui-num">
-                        {formatMYT(s.time(r), "HH:mm")} · {r.car?.plate} · {r.car?.make} {r.car?.model}
+                        {formatMYT(s.time(r), s.pattern)} · {r.car?.plate}
                       </span>
                     }
                     value={<StatusBadge tone={BOOKING_STATUS_TONE[r.status]} label={tb(r.status)} />}

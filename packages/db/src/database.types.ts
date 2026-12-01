@@ -253,7 +253,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "auth_role":
+            "approve_booking":
+{ Args: { "p_booking_id": string,"p_note"?: string }; Returns: undefined
+                           },
+"auth_role":
 { Args: Record<PropertyKey, never>; Returns: Database["public"]['Enums']["app_role"]
                            },
 "cancel_booking":
@@ -298,6 +301,9 @@ isOneToOne: false
                            },
 "public_settings":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"reject_booking":
+{ Args: { "p_booking_id": string,"p_note": string }; Returns: undefined
                            },
 "rental_days":
 { Args: { "p_grace_min": number,"p_pickup": string,"p_return": string }; Returns: number
