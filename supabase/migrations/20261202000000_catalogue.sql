@@ -47,12 +47,23 @@ create table public.branches (
 
 insert into public.branches (name) values ('SB Car Rental');
 
+-- The branch a new car or booking belongs to when none is given: the first (today, the only) one.
+create function public.default_branch_id()
+returns uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select b.id from public.branches b order by b.created_at limit 1;
+$$;
+
 -- ---------------------------------------------------------------------------
 -- cars
 -- ---------------------------------------------------------------------------
 create table public.cars (
   id uuid primary key default gen_random_uuid(),
-  branch_id uuid not null references public.branches (id),
+  branch_id uuid not null default public.default_branch_id() references public.branches (id),
   plate text not null unique
     check (plate = upper(plate) and plate ~ '^[A-Z0-9 ]{2,12}$'),
   make text not null check (char_length(make) between 1 and 40),
@@ -83,16 +94,13 @@ create trigger cars_set_updated_at
 before update on public.cars
 for each row execute function public.set_updated_at();
 
--- Fill branch (the only one, if not given) and who added the car.
+-- Record who added the car and tidy the plate.
 create function public.cars_before_insert()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
-  if new.branch_id is null then
-    select b.id into new.branch_id from public.branches b order by b.created_at limit 1;
-  end if;
   new.created_by := auth.uid();
   new.plate := upper(regexp_replace(trim(new.plate), '\s+', ' ', 'g'));
   return new;

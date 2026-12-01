@@ -139,7 +139,7 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Insert: {
-                    "branch_id": string,"colour"?: string | null,"cover_photo_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"daily_rate_sen": number,"fuel_type"?: string,"id"?: string,"is_active"?: boolean,"late_fee_per_hour_sen": number,"make": string,"model": string,"odometer_km"?: number | null,"plate": string,"seats": number,"security_deposit_sen": number,"status"?: Database["public"]['Enums']["car_status"],"transmission": Database["public"]['Enums']["transmission"],"updated_at"?: string,"year": number
+                    "branch_id"?: string,"colour"?: string | null,"cover_photo_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"daily_rate_sen": number,"fuel_type"?: string,"id"?: string,"is_active"?: boolean,"late_fee_per_hour_sen": number,"make": string,"model": string,"odometer_km"?: number | null,"plate": string,"seats": number,"security_deposit_sen": number,"status"?: Database["public"]['Enums']["car_status"],"transmission": Database["public"]['Enums']["transmission"],"updated_at"?: string,"year": number
                   }
                   Update: {
                     "branch_id"?: string,"colour"?: string | null,"cover_photo_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"daily_rate_sen"?: number,"fuel_type"?: string,"id"?: string,"is_active"?: boolean,"late_fee_per_hour_sen"?: number,"make"?: string,"model"?: string,"odometer_km"?: number | null,"plate"?: string,"seats"?: number,"security_deposit_sen"?: number,"status"?: Database["public"]['Enums']["car_status"],"transmission"?: Database["public"]['Enums']["transmission"],"updated_at"?: string,"year"?: number
@@ -218,6 +218,9 @@ isOneToOne: false
                            },
 "custom_access_token_hook":
 { Args: { "event": Json }; Returns: Json
+                           },
+"default_branch_id":
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "is_admin_mfa":
 { Args: Record<PropertyKey, never>; Returns: boolean

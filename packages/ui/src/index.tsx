@@ -5,6 +5,7 @@ import type { StatusTone } from "@sb/core";
  * Shared UI kit. Apps must add this folder to Tailwind's sources:
  *   @source "../../../packages/ui/src";
  * Use logical properties (ps/pe, ms/me, start/end) only, so Arabic RTL works.
+ * Colour tokens (bg, surface, card, ink, muted, line, action, action-ink, action-press) come from the app's @theme.
  */
 
 const TONE_CLASSES: Record<StatusTone, string> = {
@@ -34,9 +35,9 @@ type BigButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const VARIANT_CLASSES = {
-  primary: "bg-blue-700 text-white active:bg-blue-800 disabled:bg-blue-300",
-  secondary: "bg-white text-gray-900 ring-2 ring-gray-300 active:bg-gray-100 disabled:text-gray-400",
-  danger: "bg-red-700 text-white active:bg-red-800 disabled:bg-red-300",
+  primary: "bg-action text-action-ink active:bg-action-press disabled:opacity-50",
+  secondary: "bg-card text-ink ring-2 ring-line active:bg-surface disabled:opacity-50",
+  danger: "bg-red-700 text-white active:bg-red-800 disabled:opacity-50",
 } as const;
 
 /** Staff-app primary action: full width, at least 64px tall, one job per button. */
@@ -45,7 +46,7 @@ export function BigButton({ icon, variant = "primary", className = "", children,
     <button
       type="button"
       {...rest}
-      className={`flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl px-6 text-lg font-bold ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`flex min-h-16 w-full items-center justify-center gap-3 rounded-xl px-6 text-lg font-semibold ${VARIANT_CLASSES[variant]} ${className}`}
     >
       {icon}
       {children}

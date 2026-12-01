@@ -4,19 +4,35 @@
 /*
  * RTL rule for this app: only use logical utilities (ps/pe, ms/me, start/end,
  * text-start/text-end, border-s/border-e). Never pl/pr, ml/mr, left/right.
+ *
+ * Look: the customer site's palette and type (tasteskill deal: steel-orange, Work Sans), kept plain and
+ * high-contrast for phones in the yard. One accent (orange) for the main action only.
  */
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #eeeeeb;
+  --color-surface: #e1e1dd;
+  --color-card: #fafaf8;
+  --color-ink: #1c1d1f;
+  --color-muted: #5c5e62;
+  --color-line: rgb(28 29 31 / 0.14);
+  --color-action: #c2501b;
+  --color-action-press: #a44416;
+  --color-action-ink: #ffffff;
+  --font-sans: var(--font-work-sans), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
 html[lang="ar"] body {
-  font-family: var(--font-arabic), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   font-family: var(--font-sans);
-  /* Keep content clear of the iPhone notch and home indicator. */
+  /* Keep content clear of the iPhone notch; the tab bar handles the home indicator. */
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
 }

@@ -28,15 +28,15 @@ export default function SetPasswordPage() {
     router.refresh();
   }
 
-  const input = "w-full rounded-2xl border-2 border-gray-300 bg-white px-4 py-4 text-lg focus:border-blue-600 focus:outline-none";
+  const input = "w-full rounded-xl border-2 border-line bg-card px-4 py-4 text-lg focus:border-action focus:outline-none";
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-12">
       <h1 className="text-3xl font-bold">{t("title")}</h1>
-      <p className="text-gray-600">{t("help")}</p>
+      <p className="text-muted">{t("help")}</p>
       <form onSubmit={onSubmit} className="flex flex-col gap-5">
         {error && (
-          <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-red-800">
+          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
             {error}
           </p>
         )}
