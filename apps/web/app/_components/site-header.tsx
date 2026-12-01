@@ -26,8 +26,8 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <Link href="/account" className="ui-focus rounded-(--r-control) text-(length:--td-chrome) text-ink-2 transition-colors duration-(--dur-fast) hover:text-ink">
-            Sign in
+          <Link href="/bookings" className="ui-focus rounded-(--r-control) text-(length:--td-chrome) text-ink-2 transition-colors duration-(--dur-fast) hover:text-ink">
+            My bookings
           </Link>
         </nav>
         <Link
@@ -42,7 +42,7 @@ export function SiteHeader() {
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title="Menu" detents={["medium"]}>
         <ListGroup>
-          {[...LINKS, { href: "/account", label: "Sign in" }].map((l) => (
+          {[...LINKS, { href: "/bookings", label: "My bookings" }, { href: "/account", label: "Account" }].map((l) => (
             <ListRow key={l.href} title={l.label} href={l.href} as={Link} />
           ))}
         </ListGroup>

@@ -8,7 +8,7 @@ import { Camera, Check, X } from "lucide-react";
 import { Button, ListGroup, ListRow, Notice, TextField } from "@sb/ui";
 import { MAKES } from "@/lib/cars";
 import { createClient } from "@/lib/supabase/client";
-import { shrinkPhoto } from "./shrink-photo";
+import { shrinkPhoto } from "@sb/ui/shrink-photo";
 
 export type PriceHint = { rate: number; deposit: number; lateFee: number };
 

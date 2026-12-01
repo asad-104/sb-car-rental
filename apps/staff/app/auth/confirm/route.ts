@@ -21,9 +21,8 @@ export async function GET(request: NextRequest) {
     ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error;
   }
 
-  const target = request.nextUrl.clone();
-  target.search = "";
-  target.pathname = ok ? next : "/login";
-  if (!ok) target.searchParams.set("error", "link_expired");
+  // `next` is a same-site path that may carry its own query (?car=…): parse it as a URL, never assign it to
+  // pathname (that would escape the "?" and lose the query).
+  const target = ok ? new URL(next, request.nextUrl.origin) : new URL("/login?error=link_expired", request.nextUrl.origin);
   return NextResponse.redirect(target);
 }

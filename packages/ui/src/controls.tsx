@@ -106,7 +106,7 @@ export function TextField({ label, hint, error, id, className = "", ...rest }: F
         aria-invalid={error ? true : undefined}
         aria-describedby={note ? `${fid}-note` : undefined}
         {...rest}
-        className={`ui-focus min-h-(--touch-min) rounded-(--r-cell) bg-surface-1 px-4 text-(length:--t-body) text-ink ui-hairline placeholder:text-ink-3 disabled:opacity-40 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--c-status-red)] ${className}`}
+        className={`ui-focus min-h-(--touch-min) rounded-(--r-cell) bg-surface-1 px-4 text-(length:--t-body) text-ink placeholder:text-ink-3 disabled:opacity-40 ${error ? "shadow-[inset_0_0_0_1.5px_var(--c-status-red)]" : "ui-hairline"} ${className}`}
       />
       {note && (
         <span id={`${fid}-note`} className={`px-1 text-(length:--t-footnote) ${error ? "text-st-red" : "text-ink-2"}`}>

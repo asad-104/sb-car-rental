@@ -38,7 +38,7 @@ export function ListRow({ title, subtitle, value, leading, href, as, onClick, de
         }`}
       >
         {leading && <span className="flex shrink-0 items-center text-accent [&>svg]:size-5">{leading}</span>}
-        <span className="flex min-h-(--touch-min) flex-1 items-center gap-3 py-2.5 pe-4 ui-row-sep">
+        <span className="flex min-h-(--touch-min) min-w-0 flex-1 items-center gap-3 py-2.5 pe-4 ui-row-sep">
           <span className="flex min-w-0 flex-1 flex-col">
             <span className={`truncate text-(length:--t-body) ${destructive ? "text-st-red" : "text-ink"}`}>{title}</span>
             {subtitle && <span className="truncate text-(length:--t-subhead) text-ink-2">{subtitle}</span>}
