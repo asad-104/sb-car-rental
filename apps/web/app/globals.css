@@ -1,19 +1,16 @@
-@import "tailwindcss";
+@import "tailwindcss" prefix(tw);
 @source "../../../packages/ui/src";
+/* Tailwind runs with the tw: prefix (tw:flex, tw:text-2xl) so its utilities never share a name with the design kit's
+   classes (column spans and starts, grid, card ...), which the customer pages use. */
 
-:root {
-  --background: #ffffff;
-  --foreground: #111827;
-}
-
+/* The design system lives in public/assets (tasteskill kit, unlayered, so it wins over Tailwind's layers).
+   Tailwind utilities map onto the kit's palette so app screens share its colours and font. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  --color-background: var(--p-bg);
+  --color-surface: var(--p-surface);
+  --color-foreground: var(--p-ink);
+  --color-muted: var(--p-muted);
+  --color-action: var(--p-action);
+  --color-action-ink: var(--p-action-ink);
+  --font-sans: var(--font-text);
 }

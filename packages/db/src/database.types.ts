@@ -5,7 +5,161 @@ export type Database = {
   
   "public": {
           Tables: {
-            "profiles": {
+            "booking_events": {
+                  Row: {
+                    "actor_id": string | null,"booking_id": string,"created_at": string,"from_status": Database["public"]['Enums']["booking_status"] | null,"id": number,"note": string | null,"to_status": Database["public"]['Enums']["booking_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"booking_id": string,"created_at"?: string,"from_status"?: Database["public"]['Enums']["booking_status"] | null,"id"?: never,"note"?: string | null,"to_status": Database["public"]['Enums']["booking_status"]
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"booking_id"?: string,"created_at"?: string,"from_status"?: Database["public"]['Enums']["booking_status"] | null,"id"?: never,"note"?: string | null,"to_status"?: Database["public"]['Enums']["booking_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "booking_events_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "booking_events_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bookings": {
+                  Row: {
+                    "amount_paid_sen": number,"approved_at": string | null,"approved_by": string | null,"block_range": unknown,"branch_id": string,"cancel_note": string | null,"cancel_reason": Database["public"]['Enums']["cancel_reason"] | null,"cancelled_at": string | null,"cancelled_by": string | null,"car_id": string,"closed_at": string | null,"created_at": string,"customer_id": string,"daily_rate_sen": number,"damage_fee_sen": number,"days": number,"flag_reasons": (string)[],"handed_over_at": string | null,"handed_over_by": string | null,"id": string,"late_fee_per_hour_sen": number,"late_fee_sen": number,"payment_method": Database["public"]['Enums']["payment_method"],"payment_status": Database["public"]['Enums']["payment_status"],"pickup_at": string,"ref": string,"rental_sen": number,"return_at": string,"returned_at": string | null,"returned_by": string | null,"security_deposit_sen": number,"status": Database["public"]['Enums']["booking_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paid_sen"?: number,"approved_at"?: string | null,"approved_by"?: string | null,"block_range": unknown,"branch_id": string,"cancel_note"?: string | null,"cancel_reason"?: Database["public"]['Enums']["cancel_reason"] | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"car_id": string,"closed_at"?: string | null,"created_at"?: string,"customer_id": string,"daily_rate_sen": number,"damage_fee_sen"?: number,"days": number,"flag_reasons"?: (string)[],"handed_over_at"?: string | null,"handed_over_by"?: string | null,"id"?: string,"late_fee_per_hour_sen": number,"late_fee_sen"?: number,"payment_method"?: Database["public"]['Enums']["payment_method"],"payment_status"?: Database["public"]['Enums']["payment_status"],"pickup_at": string,"ref"?: string,"rental_sen": number,"return_at": string,"returned_at"?: string | null,"returned_by"?: string | null,"security_deposit_sen": number,"status": Database["public"]['Enums']["booking_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_paid_sen"?: number,"approved_at"?: string | null,"approved_by"?: string | null,"block_range"?: unknown,"branch_id"?: string,"cancel_note"?: string | null,"cancel_reason"?: Database["public"]['Enums']["cancel_reason"] | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"car_id"?: string,"closed_at"?: string | null,"created_at"?: string,"customer_id"?: string,"daily_rate_sen"?: number,"damage_fee_sen"?: number,"days"?: number,"flag_reasons"?: (string)[],"handed_over_at"?: string | null,"handed_over_by"?: string | null,"id"?: string,"late_fee_per_hour_sen"?: number,"late_fee_sen"?: number,"payment_method"?: Database["public"]['Enums']["payment_method"],"payment_status"?: Database["public"]['Enums']["payment_status"],"pickup_at"?: string,"ref"?: string,"rental_sen"?: number,"return_at"?: string,"returned_at"?: string | null,"returned_by"?: string | null,"security_deposit_sen"?: number,"status"?: Database["public"]['Enums']["booking_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bookings_approved_by_fkey"
+      columns: ["approved_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_cancelled_by_fkey"
+      columns: ["cancelled_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_car_id_fkey"
+      columns: ["car_id"]
+isOneToOne: false
+      referencedRelation: "car_catalogue"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_car_id_fkey"
+      columns: ["car_id"]
+isOneToOne: false
+      referencedRelation: "cars"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_handed_over_by_fkey"
+      columns: ["handed_over_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bookings_returned_by_fkey"
+      columns: ["returned_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"branches": {
+                  Row: {
+                    "address": string | null,"created_at": string,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"created_at"?: string,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "address"?: string | null,"created_at"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"car_photos": {
+                  Row: {
+                    "car_id": string,"created_at": string,"id": string,"path": string,"sort": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "car_id": string,"created_at"?: string,"id"?: string,"path": string,"sort"?: number
+                  }
+                  Update: {
+                    "car_id"?: string,"created_at"?: string,"id"?: string,"path"?: string,"sort"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "car_photos_car_id_fkey"
+      columns: ["car_id"]
+isOneToOne: false
+      referencedRelation: "car_catalogue"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "car_photos_car_id_fkey"
+      columns: ["car_id"]
+isOneToOne: false
+      referencedRelation: "cars"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"cars": {
+                  Row: {
+                    "branch_id": string,"colour": string | null,"cover_photo_path": string | null,"created_at": string,"created_by": string | null,"daily_rate_sen": number,"fuel_type": string,"id": string,"is_active": boolean,"late_fee_per_hour_sen": number,"make": string,"model": string,"odometer_km": number | null,"plate": string,"seats": number,"security_deposit_sen": number,"status": Database["public"]['Enums']["car_status"],"transmission": Database["public"]['Enums']["transmission"],"updated_at": string,"year": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "branch_id": string,"colour"?: string | null,"cover_photo_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"daily_rate_sen": number,"fuel_type"?: string,"id"?: string,"is_active"?: boolean,"late_fee_per_hour_sen": number,"make": string,"model": string,"odometer_km"?: number | null,"plate": string,"seats": number,"security_deposit_sen": number,"status"?: Database["public"]['Enums']["car_status"],"transmission": Database["public"]['Enums']["transmission"],"updated_at"?: string,"year": number
+                  }
+                  Update: {
+                    "branch_id"?: string,"colour"?: string | null,"cover_photo_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"daily_rate_sen"?: number,"fuel_type"?: string,"id"?: string,"is_active"?: boolean,"late_fee_per_hour_sen"?: number,"make"?: string,"model"?: string,"odometer_km"?: number | null,"plate"?: string,"seats"?: number,"security_deposit_sen"?: number,"status"?: Database["public"]['Enums']["car_status"],"transmission"?: Database["public"]['Enums']["transmission"],"updated_at"?: string,"year"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "cars_branch_id_fkey"
+      columns: ["branch_id"]
+isOneToOne: false
+      referencedRelation: "branches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "cars_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
                   Row: {
                     "created_at": string,"email": string | null,"full_name": string | null,"id": string,"is_active": boolean,"locale": Database["public"]['Enums']["app_locale"],"phone": string | null,"role": Database["public"]['Enums']["app_role"],"updated_at": string
                   }
@@ -19,10 +173,44 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"settings": {
+                  Row: {
+                    "approval_reminder_min": number,"force_manual_approval": boolean,"id": number,"kyc_retention_days": number,"late_grace_min": number,"min_age": number,"no_show_grace_min": number,"pickup_reminder_hours": number,"return_reminder_hours": number,"turnaround_min": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approval_reminder_min"?: number,"force_manual_approval"?: boolean,"id"?: number,"kyc_retention_days"?: number,"late_grace_min"?: number,"min_age"?: number,"no_show_grace_min"?: number,"pickup_reminder_hours"?: number,"return_reminder_hours"?: number,"turnaround_min"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "approval_reminder_min"?: number,"force_manual_approval"?: boolean,"id"?: number,"kyc_retention_days"?: number,"late_grace_min"?: number,"min_age"?: number,"no_show_grace_min"?: number,"pickup_reminder_hours"?: number,"return_reminder_hours"?: number,"turnaround_min"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "settings_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "car_catalogue": {
+                  Row: {
+                    "colour": string | null,"cover_photo_path": string | null,"daily_rate_sen": number,"fuel_type": string,"id": string,"late_fee_per_hour_sen": number,"make": string,"model": string,"photo_paths": (string)[] | null,"seats": number,"security_deposit_sen": number,"transmission": Database["public"]['Enums']["transmission"],"year": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "colour"?: string | null,"cover_photo_path"?: string | null,"daily_rate_sen"?: number | null,"fuel_type"?: string | null,"id"?: string | null,"late_fee_per_hour_sen"?: number | null,"make"?: string | null,"model"?: string | null,"photo_paths"?: never,"seats"?: number | null,"security_deposit_sen"?: number | null,"transmission"?: Database["public"]['Enums']["transmission"] | null,"year"?: number | null
+                         }
+                        Update: {
+                           "colour"?: string | null,"cover_photo_path"?: string | null,"daily_rate_sen"?: number | null,"fuel_type"?: string | null,"id"?: string | null,"late_fee_per_hour_sen"?: number | null,"make"?: string | null,"model"?: string | null,"photo_paths"?: never,"seats"?: number | null,"security_deposit_sen"?: number | null,"transmission"?: Database["public"]['Enums']["transmission"] | null,"year"?: number | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "auth_role":
@@ -34,15 +222,67 @@ export type Database = {
 "is_admin_mfa":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"is_live_booking_status":
+{ Args: { "p_status": Database["public"]['Enums']["booking_status"] }; Returns: boolean
+                           },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"late_fee_sen":
+{ Args: { "p_actual": string,"p_due": string,"p_fee_per_hour_sen": number,"p_grace_min": number }; Returns: number
+                           },
+"new_booking_ref":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"price_booking":
+{ Args: { "p_car_id": string,"p_pickup": string,"p_return": string }; Returns: {
+              "daily_rate_sen": number,"days": number,"due_at_pickup_sen": number,"rental_sen": number,"security_deposit_sen": number
+            }[]
+                           },
+"public_settings":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rental_days":
+{ Args: { "p_grace_min": number,"p_pickup": string,"p_return": string }; Returns: number
+                           },
+"search_available_cars":
+{ Args: { "p_now"?: string,"p_pickup": string,"p_return": string }; Returns: {
+              "colour": string,"cover_photo_path": string,"daily_rate_sen": number,"days": number,"due_at_pickup_sen": number,"fuel_type": string,"id": string,"late_fee_per_hour_sen": number,"make": string,"model": string,"photo_paths": (string)[],"rental_sen": number,"seats": number,"security_deposit_sen": number,"transmission": Database["public"]['Enums']["transmission"],"year": number
+            }[]
+                           },
+"set_car_active":
+{ Args: { "p_active": boolean,"p_car_id": string }; Returns: undefined
+                           },
+"set_car_pricing":
+{ Args: { "p_car_id": string,"p_daily_rate_sen": number,"p_late_fee_per_hour_sen": number,"p_security_deposit_sen": number }; Returns: undefined
+                           },
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["app_role"],"p_user_id": string }; Returns: undefined
-                           }
+                           },
+"update_settings":
+{ Args: { "p_changes": Json }; Returns: {
+              "approval_reminder_min": number,
+"force_manual_approval": boolean,
+"id": number,
+"kyc_retention_days": number,
+"late_grace_min": number,
+"min_age": number,
+"no_show_grace_min": number,
+"pickup_reminder_hours": number,
+"return_reminder_hours": number,
+"turnaround_min": number,
+"updated_at": string,
+"updated_by": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "settings"
+        isOneToOne: true
+        isSetofReturn: false
+      } }
           }
           Enums: {
-            "app_locale": "en"|"ar","app_role": "customer"|"staff"|"admin"
+            "app_locale": "en"|"ar","app_role": "customer"|"staff"|"admin","booking_status": "pending_payment"|"flagged"|"confirmed"|"on_rent"|"overdue"|"returned"|"closed"|"cancelled","cancel_reason": "no_show"|"customer"|"staff"|"rejected"|"payment_timeout","car_status": "available"|"on_rent"|"maintenance","payment_method": "cash"|"online","payment_status": "unpaid"|"deposit_paid"|"paid"|"refund_due"|"refunded","transmission": "auto"|"manual"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -158,7 +398,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "app_locale": ["en", "ar"],"app_role": ["customer", "staff", "admin"]
+            "app_locale": ["en", "ar"],"app_role": ["customer", "staff", "admin"],"booking_status": ["pending_payment", "flagged", "confirmed", "on_rent", "overdue", "returned", "closed", "cancelled"],"cancel_reason": ["no_show", "customer", "staff", "rejected", "payment_timeout"],"car_status": ["available", "on_rent", "maintenance"],"payment_method": ["cash", "online"],"payment_status": ["unpaid", "deposit_paid", "paid", "refund_due", "refunded"],"transmission": ["auto", "manual"]
           }
         }
 } as const

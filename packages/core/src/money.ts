@@ -18,3 +18,9 @@ export function formatRM(sen: Sen): string {
   const cents = String(abs % 100).padStart(2, "0");
   return `${sign}RM ${ringgit.toLocaleString("en-MY")}.${cents}`;
 }
+
+/** Like formatRM, but drops ".00" on whole ringgit: "RM 120", "RM 85.50". For prices shown to customers. */
+export function formatRMShort(sen: Sen): string {
+  const full = formatRM(sen);
+  return full.endsWith(".00") ? full.slice(0, -3) : full;
+}
