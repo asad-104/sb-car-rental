@@ -15,14 +15,14 @@ Customer website and staff app for SB Car Rental. See [PLAN.md](PLAN.md) for the
 
 You need **Node 22+** and **Docker** (Docker Desktop or OrbStack) for the local database.
 
-```bash
-npx pnpm@10 install          # or: corepack enable && pnpm install
-pnpm db:start                # starts local Supabase; prints the URL and publishable key
-cp apps/web/.env.example apps/web/.env.local      # paste the publishable key
-cp apps/staff/.env.example apps/staff/.env.local  # same values
-pnpm db:types                # regenerate packages/db/src/database.types.ts, then commit it
-pnpm dev                     # runs both apps
-```
+Run these one at a time:
+
+1. Install dependencies: `pnpm install`
+2. Start local Supabase (Docker must be running). It prints the API URL and the publishable key: `pnpm db:start`
+3. Create the env files, then paste the publishable key into both:
+   `cp apps/web/.env.example apps/web/.env.local` and `cp apps/staff/.env.example apps/staff/.env.local`
+4. Regenerate the database types, then commit the file: `pnpm db:types`
+5. Run both apps: `pnpm dev`
 
 Test accounts for local development are listed at the top of `supabase/seed.sql`.
 Sign-in emails sent locally show up in Mailpit at http://127.0.0.1:54324.
