@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { BigButton } from "@sb/ui";
+import { Button, Notice, TextField } from "@sb/ui";
 import { createClient } from "@/lib/supabase/client";
 
 // Invited staff land here from the invite email (via /auth/confirm) to choose a password.
@@ -23,36 +23,24 @@ export default function SetPasswordPage() {
     setError(null);
     const { error } = await createClient().auth.updateUser({ password });
     setBusy(false);
-    if (error) return setError(error.message);
+    if (error) return setError(t("failed"));
     router.replace("/");
     router.refresh();
   }
 
-  const input = "w-full rounded-xl border-2 border-line bg-card px-4 py-4 text-lg focus:border-action focus:outline-none";
-
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-12">
-      <h1 className="text-3xl font-bold">{t("title")}</h1>
-      <p className="text-muted">{t("help")}</p>
-      <form onSubmit={onSubmit} className="flex flex-col gap-5">
-        {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
-            {error}
-          </p>
-        )}
-        <label className="flex flex-col gap-2">
-          <span className="text-lg font-medium">{t("password")}</span>
-          <input className={input} dir="ltr" type="password" autoComplete="new-password" required
-            value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        <label className="flex flex-col gap-2">
-          <span className="text-lg font-medium">{t("confirm")}</span>
-          <input className={input} dir="ltr" type="password" autoComplete="new-password" required
-            value={confirm} onChange={(e) => setConfirm(e.target.value)} />
-        </label>
-        <BigButton type="submit" disabled={busy}>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-(--margin) py-12">
+      <div className="flex flex-col gap-2">
+        <h1 className="text-(length:--t-large-title) leading-tight font-bold tracking-(--tracking-title)">{t("title")}</h1>
+        <p className="text-(length:--t-body) text-ink-2">{t("help")}</p>
+      </div>
+      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+        {error && <Notice>{error}</Notice>}
+        <TextField label={t("password")} dir="ltr" type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        <TextField label={t("confirm")} dir="ltr" type="password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+        <Button type="submit" size="lg" loading={busy} className="mt-2">
           {busy ? t("submitting") : t("submit")}
-        </BigButton>
+        </Button>
       </form>
     </main>
   );

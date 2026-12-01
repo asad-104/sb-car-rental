@@ -1,9 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Car, ChevronLeft } from "lucide-react";
 import { BOOKING_STATUS_TONE, CAR_STATUS_TONE, formatMYT, formatRM } from "@sb/core";
-import { StatusChip } from "@sb/ui";
+import { ListGroup, ListRow, NavBar, StatusBadge } from "@sb/ui";
 import { carPhotoUrl } from "@/lib/cars";
 import { createClient } from "@/lib/supabase/server";
 
@@ -29,83 +29,82 @@ export default async function CarPage({ params }: PageProps<"/cars/[id]">) {
   if (!car) notFound();
 
   const paths = photos?.length ? photos.map((p) => p.path) : car.cover_photo_path ? [car.cover_photo_path] : [];
-  const rows: [string, string][] = [
-    [t("detail.year"), String(car.year)],
-    [t("detail.seats"), String(car.seats)],
-    [t("detail.gearbox"), car.transmission === "auto" ? t("detail.auto") : t("detail.manual")],
-    [t("detail.dailyRate"), formatRM(car.daily_rate_sen)],
-    [t("detail.deposit"), formatRM(car.security_deposit_sen)],
-    [t("detail.lateFee"), formatRM(car.late_fee_per_hour_sen)],
-    ...(car.odometer_km != null ? ([[t("detail.odometer"), t("detail.km", { km: car.odometer_km.toLocaleString("en-MY") })]] as [string, string][]) : []),
-  ];
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-5 px-4 py-6">
-      <Link href="/cars" className="flex min-h-11 items-center gap-2 self-start font-medium text-muted">
-        <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-        {t("detail.back")}
-      </Link>
-
-      {paths.length > 0 ? (
-        <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4">
-          {paths.map((p, i) => (
-            <img key={p} src={carPhotoUrl(p)} alt={i === 0 ? `${car.make} ${car.model}` : ""} className="aspect-[4/3] w-[88%] shrink-0 snap-start rounded-xl object-cover" />
-          ))}
-        </div>
-      ) : (
-        <p className="grid aspect-[4/3] place-items-center rounded-xl bg-surface text-muted">{t("detail.noPhoto")}</p>
-      )}
-
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-wide" dir="ltr">
-          {car.plate}
-        </h1>
-        <p className="text-lg">
-          {car.make} {car.model}
-          {car.colour ? `, ${car.colour}` : ""}
-        </p>
-        <span>
-          {car.is_active ? (
-            <StatusChip tone={CAR_STATUS_TONE[car.status]} label={ts(car.status)} />
-          ) : (
-            <StatusChip tone="grey" label={t("retired")} />
-          )}
-        </span>
-      </header>
-
-      <dl className="divide-y divide-line rounded-xl bg-card ring-1 ring-line">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex min-h-12 items-center justify-between gap-4 px-4 py-2">
-            <dt className="text-muted">{k}</dt>
-            <dd className="font-medium" dir="ltr">
-              {v}
-            </dd>
+    <>
+      <NavBar
+        title={car.plate}
+        leading={
+          <Link href="/cars" className="ui-focus -ms-1 flex min-h-11 items-center gap-0.5 rounded-(--r-control) pe-2 text-(length:--t-body) text-accent">
+            <ChevronLeft aria-hidden className="size-6 rtl:rotate-180" strokeWidth={2} />
+            {t("detail.back")}
+          </Link>
+        }
+      />
+      <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-(--margin)">
+        {paths.length > 0 ? (
+          <div className="-mx-(--margin) flex snap-x snap-mandatory gap-2 overflow-x-auto px-(--margin) [scrollbar-width:none]">
+            {paths.map((p, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- storage URL, shrunk on upload
+              <img key={p} src={carPhotoUrl(p)} alt={i === 0 ? `${car.make} ${car.model}` : ""} className="aspect-[4/3] w-[88%] shrink-0 snap-start rounded-(--r-group) object-cover" />
+            ))}
           </div>
-        ))}
-      </dl>
+        ) : (
+          <div className="grid aspect-[4/3] place-items-center rounded-(--r-group) bg-surface-3 text-ink-3">
+            <span className="flex flex-col items-center gap-2 text-(length:--t-subhead)">
+              <Car aria-hidden className="size-10" strokeWidth={1.25} />
+              {t("detail.noPhoto")}
+            </span>
+          </div>
+        )}
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-semibold">{t("detail.upcoming")}</h2>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-(length:--t-title3) font-semibold">
+            {car.make} {car.model}
+          </p>
+          {car.is_active ? (
+            <StatusBadge tone={CAR_STATUS_TONE[car.status]} label={ts(car.status)} />
+          ) : (
+            <StatusBadge tone="grey" label={t("retired")} />
+          )}
+        </div>
+
+        <ListGroup>
+          <ListRow title={t("detail.year")} value={car.year} />
+          <ListRow title={t("detail.seats")} value={car.seats} />
+          <ListRow title={t("detail.gearbox")} value={car.transmission === "auto" ? t("detail.auto") : t("detail.manual")} />
+          {car.colour && <ListRow title={t("detail.colour")} value={car.colour} />}
+          {car.odometer_km != null && <ListRow title={t("detail.odometer")} value={t("detail.km", { km: car.odometer_km.toLocaleString("en-MY") })} />}
+        </ListGroup>
+
+        <ListGroup header={t("detail.prices")}>
+          <ListRow title={t("detail.dailyRate")} value={<span dir="ltr">{formatRM(car.daily_rate_sen)}</span>} />
+          <ListRow title={t("detail.deposit")} value={<span dir="ltr">{formatRM(car.security_deposit_sen)}</span>} />
+          <ListRow title={t("detail.lateFee")} value={<span dir="ltr">{formatRM(car.late_fee_per_hour_sen)}</span>} />
+        </ListGroup>
+
         {bookings?.length ? (
-          <ul className="flex flex-col gap-2">
+          <ListGroup header={t("detail.upcoming")}>
             {bookings.map((b) => (
-              <li key={b.id} className="flex items-center justify-between gap-3 rounded-xl bg-card p-3 ring-1 ring-line">
-                <span className="flex flex-col">
-                  <span className="font-semibold" dir="ltr">{b.ref}</span>
-                  <span className="text-sm text-muted" dir="ltr">
+              <ListRow
+                key={b.id}
+                title={<span dir="ltr">{b.ref}</span>}
+                subtitle={
+                  <span dir="ltr" className="ui-num">
                     {formatMYT(b.pickup_at, "d MMM, HH:mm")} – {formatMYT(b.return_at, "d MMM, HH:mm")}
                   </span>
-                </span>
-                <StatusChip tone={BOOKING_STATUS_TONE[b.status]} label={tb(b.status)} />
-              </li>
+                }
+                value={<StatusBadge tone={BOOKING_STATUS_TONE[b.status]} label={tb(b.status)} />}
+              />
             ))}
-          </ul>
+          </ListGroup>
         ) : (
-          <p className="text-muted">{t("detail.noUpcoming")}</p>
+          <section className="flex flex-col gap-1.5">
+            <h2 className="px-4 text-(length:--t-footnote) text-ink-2">{t("detail.upcoming")}</h2>
+            <p className="rounded-(--r-group) bg-surface-1 px-4 py-3 text-(length:--t-body) text-ink-2">{t("detail.noUpcoming")}</p>
+          </section>
         )}
-      </section>
-    </main>
+      </main>
+    </>
   );
 }

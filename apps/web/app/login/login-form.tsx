@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Button, Notice, TextField } from "@sb/ui";
 import { createClient } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/safe-next";
 
@@ -29,7 +30,7 @@ export function LoginForm() {
       options: { emailRedirectTo: `${window.location.origin}/auth/confirm?next=${encodeURIComponent(next)}` },
     });
     setBusy(false);
-    if (error) setError(error.message);
+    if (error) setError("We could not send the email. Check the address and try again in a minute.");
     else setStep("code");
   }
 
@@ -49,59 +50,39 @@ export function LoginForm() {
     router.refresh();
   }
 
-  const input = "w-full rounded-xl border border-gray-300 px-4 py-3 text-lg focus:outline-2 focus:outline-blue-600";
-  const button = "w-full rounded-xl bg-blue-700 px-4 py-3 text-lg font-semibold text-white disabled:bg-blue-300";
-
   return (
     <div className="flex flex-col gap-4">
-      {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
-          {error}
-        </p>
-      )}
+      {error && <Notice>{error}</Notice>}
 
       {step === "email" ? (
         <form onSubmit={sendLink} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-2">
-            <span className="font-medium">Email</span>
-            <input
-              className={input}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-          <button className={button} disabled={busy}>
+          <TextField label="Email" type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Button type="submit" size="lg" loading={busy}>
             {busy ? "Sending…" : "Email me a sign-in link"}
-          </button>
+          </Button>
         </form>
       ) : (
         <form onSubmit={verifyCode} className="flex flex-col gap-4">
-          <p>
-            We sent an email to <strong>{email}</strong>. Tap the link in it, or type the 6-digit code here.
+          <p className="text-(length:--t-body) text-ink-2">
+            We sent an email to <strong className="font-semibold text-ink">{email}</strong>. Tap the link in it, or type the 6-digit code here.
           </p>
-          <label className="flex flex-col gap-2">
-            <span className="font-medium">Code</span>
-            <input
-              className={`${input} tracking-[0.5em]`}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]{6}"
-              maxLength={6}
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            />
-          </label>
-          <button className={button} disabled={busy || code.length !== 6}>
+          <TextField
+            label="Code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxLength={6}
+            required
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+            className="ui-num text-center tracking-[0.5em]"
+          />
+          <Button type="submit" size="lg" loading={busy} disabled={code.length !== 6}>
             {busy ? "Checking…" : "Sign in"}
-          </button>
-          <button type="button" className="text-blue-700 underline" onClick={() => setStep("email")}>
+          </Button>
+          <Button variant="plain" onClick={() => setStep("email")}>
             Use a different email
-          </button>
+          </Button>
         </form>
       )}
     </div>

@@ -11,13 +11,3 @@
  * RTL rule for this app: only use logical utilities (ps/pe, ms/me, start/end,
  * text-start/text-end, border-s/border-e). Never pl/pr, ml/mr, left/right.
  */
-
-@theme inline {
-  /* Names used by screens built before the design system; they go away when those screens are redone (part 2). */
-  --color-card: var(--c-surface-1);
-  --color-surface: var(--c-surface-3);
-  --color-muted: var(--c-text-secondary);
-  --color-action: var(--c-accent);
-  --color-action-ink: var(--c-on-accent);
-  --color-action-press: var(--c-accent);
-}

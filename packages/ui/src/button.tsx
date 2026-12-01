@@ -40,8 +40,3 @@ export function Button({ variant = "primary", size = "md", icon, loading, disabl
     </button>
   );
 }
-
-/** Kept for screens written before the design system: the main action, full width. */
-export function BigButton({ variant = "primary", ...rest }: Omit<ButtonProps, "variant" | "size"> & { variant?: "primary" | "secondary" | "danger" }) {
-  return <Button {...rest} size="lg" variant={variant === "danger" ? "destructive" : variant === "secondary" ? "secondary" : "primary"} />;
-}

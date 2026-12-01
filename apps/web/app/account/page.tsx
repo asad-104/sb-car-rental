@@ -1,15 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { Button, ListGroup, ListRow, Skeleton } from "@sb/ui";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "My account" };
 
 export default function AccountPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-12">
-      <h1 className="text-2xl font-bold">My account</h1>
-      <Suspense fallback={<p className="text-gray-500">Loading…</p>}>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-(--margin) py-12">
+      <h1 className="text-(length:--t-large-title) leading-tight font-bold tracking-(--tracking-title)">My account</h1>
+      <Suspense fallback={<Skeleton className="h-24 w-full rounded-(--r-group)" />}>
         <AccountDetails />
       </Suspense>
     </main>
@@ -22,22 +23,18 @@ async function AccountDetails() {
   const userId = data?.claims?.sub;
   if (!userId) redirect("/login?next=/account");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name, email")
-    .eq("id", userId)
-    .single();
+  const { data: profile } = await supabase.from("profiles").select("full_name, email").eq("id", userId).single();
 
   return (
     <>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-        <dt className="text-gray-500">Name</dt>
-        <dd>{profile?.full_name ?? "—"}</dd>
-        <dt className="text-gray-500">Email</dt>
-        <dd>{profile?.email}</dd>
-      </dl>
+      <ListGroup>
+        <ListRow title="Name" value={profile?.full_name ?? "Not given yet"} />
+        <ListRow title="Email" value={profile?.email} />
+      </ListGroup>
       <form action={signOut}>
-        <button className="w-full rounded-xl border border-gray-300 px-4 py-3 font-semibold">Sign out</button>
+        <Button type="submit" size="lg" variant="secondary">
+          Sign out
+        </Button>
       </form>
     </>
   );

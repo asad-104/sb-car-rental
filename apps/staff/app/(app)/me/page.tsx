@@ -1,45 +1,36 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BigButton } from "@sb/ui";
+import { Button, ListGroup, ListRow, NavBar } from "@sb/ui";
 import { requireStaff } from "@/lib/auth";
-import { setLanguage, signOut } from "../../actions";
+import { isLocale } from "@/i18n/locales";
+import { signOut } from "../../actions";
+import { LanguagePicker } from "./language-picker";
 
 export default async function MePage() {
   const user = await requireStaff();
   const t = await getTranslations();
-  const locale = await getLocale();
+  const raw = await getLocale();
+  const locale = isLocale(raw) ? raw : "en";
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 px-4 py-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold tracking-tight">{t("me.title")}</h1>
-        <p className="text-lg">{user.name}</p>
-        <p className="text-muted">{t("today.role", { role: t(`roles.${user.role}`) })}</p>
-      </header>
+    <>
+      <NavBar title={t("me.title")} />
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-(--margin)">
+        <ListGroup>
+          <ListRow title={t("me.name")} value={user.name} />
+          <ListRow title={t("me.role")} value={t(`roles.${user.role}`)} />
+        </ListGroup>
 
-      <form action={setLanguage} className="flex flex-col gap-2">
-        <span className="font-medium">{t("common.language")}</span>
-        <div className="grid grid-cols-2 gap-3">
-          {(["en", "ar"] as const).map((l) => (
-            <button
-              key={l}
-              name="locale"
-              value={l}
-              aria-pressed={locale === l}
-              className={`min-h-14 rounded-xl text-lg font-semibold ring-2 ${
-                locale === l ? "bg-ink text-bg ring-ink" : "bg-card ring-line"
-              }`}
-            >
-              {l === "en" ? t("common.english") : t("common.arabic")}
-            </button>
-          ))}
-        </div>
-      </form>
+        <section className="flex flex-col gap-1.5">
+          <h2 className="px-4 text-(length:--t-footnote) text-ink-2">{t("common.language")}</h2>
+          <LanguagePicker value={locale} label={t("common.language")} names={{ en: t("common.english"), ar: t("common.arabic") }} />
+        </section>
 
-      <form action={signOut} className="mt-auto">
-        <BigButton type="submit" variant="secondary">
-          {t("common.signOut")}
-        </BigButton>
-      </form>
-    </main>
+        <form action={signOut} className="mt-auto">
+          <Button type="submit" size="lg" variant="destructive">
+            {t("common.signOut")}
+          </Button>
+        </form>
+      </main>
+    </>
   );
 }

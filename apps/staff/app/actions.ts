@@ -6,8 +6,8 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isLocale, LOCALE_COOKIE } from "@/i18n/locales";
 
-export async function setLanguage(formData: FormData) {
-  const locale = formData.get("locale");
+/** Switch the app language: a cookie for this phone, and the profile so it follows the staff member. */
+export async function changeLanguage(locale: string) {
   if (!isLocale(locale)) return;
 
   (await cookies()).set(LOCALE_COOKIE, locale, {
@@ -18,7 +18,6 @@ export async function setLanguage(formData: FormData) {
     secure: process.env.NODE_ENV === "production",
   });
 
-  // Save it to the profile too, so it follows the staff member to a new phone.
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (data?.claims?.sub) {

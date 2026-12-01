@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { BigButton } from "@sb/ui";
+import { Button, Notice, TextField } from "@sb/ui";
 import { createClient } from "@/lib/supabase/client";
 
 export function LoginForm({ signOutFirst }: { signOutFirst: boolean }) {
@@ -33,43 +33,14 @@ export function LoginForm({ signOutFirst }: { signOutFirst: boolean }) {
     router.refresh();
   }
 
-  const input = "w-full rounded-xl border-2 border-line bg-card px-4 py-4 text-lg focus:border-action focus:outline-none";
-
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5">
-      {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
-          {error}
-        </p>
-      )}
-      <label className="flex flex-col gap-2">
-        <span className="text-lg font-medium">{t("email")}</span>
-        <input
-          className={input}
-          dir="ltr"
-          type="email"
-          inputMode="email"
-          autoComplete="username"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </label>
-      <label className="flex flex-col gap-2">
-        <span className="text-lg font-medium">{t("password")}</span>
-        <input
-          className={input}
-          dir="ltr"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </label>
-      <BigButton type="submit" disabled={busy}>
+    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      {error && <Notice>{error}</Notice>}
+      <TextField label={t("email")} dir="ltr" type="email" inputMode="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+      <TextField label={t("password")} dir="ltr" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+      <Button type="submit" size="lg" loading={busy} className="mt-2">
         {busy ? t("submitting") : t("submit")}
-      </BigButton>
+      </Button>
     </form>
   );
 }
