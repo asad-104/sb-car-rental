@@ -6,15 +6,16 @@ import { useTranslations } from "next-intl";
 import { Check, KeyRound, Undo2, X } from "lucide-react";
 import { Button, Notice, Sheet, TextField, useToast } from "@sb/ui";
 import { createClient } from "@/lib/supabase/client";
+import { SwapCar, type SwapOption } from "./swap";
 
 const REJECT_REASONS = ["docs", "licence", "age", "other"] as const;
 
 /**
- * The one decision a flagged booking needs: Approve (primary) or Reject (asks for a reason the customer can be
+ * The one decision a flagged booking needs: Approve (primary), or Swap car when its car is in the workshop, or Reject (asks for a reason the customer can be
  * told). A confirmed booking is handed over through the handover wizard, and can be cancelled until pick-up time. A car that is out is taken back through the return wizard. Every action goes through the database's own
  * rules; the result is confirmed with a toast and the screen refreshes.
  */
-export function BookingActions({ bookingId, status, started }: { bookingId: string; status: string; started: boolean }) {
+export function BookingActions({ bookingId, status, started, swap }: { bookingId: string; status: string; started: boolean; swap?: SwapOption[] }) {
   const t = useTranslations("booking.actions");
   const router = useRouter();
   const toast = useToast();
@@ -46,9 +47,14 @@ export function BookingActions({ bookingId, status, started }: { bookingId: stri
     return (
       <div className="flex flex-col gap-2 pb-2">
         {error && !sheet && <Notice>{error}</Notice>}
-        <Button size="lg" icon={<Check className="size-5" strokeWidth={2.5} />} loading={busy === "approve"} onClick={() => run("approve")}>
-          {t("approve")}
-        </Button>
+        {/* A booking whose car is in the workshop needs another car before it can be approved. */}
+        {swap ? (
+          <SwapCar bookingId={bookingId} options={swap} />
+        ) : (
+          <Button size="lg" icon={<Check className="size-5" strokeWidth={2.5} />} loading={busy === "approve"} onClick={() => run("approve")}>
+            {t("approve")}
+          </Button>
+        )}
         <Button size="lg" variant="destructive" icon={<X className="size-5" strokeWidth={2.5} />} onClick={() => setSheet("reject")}>
           {t("reject")}
         </Button>

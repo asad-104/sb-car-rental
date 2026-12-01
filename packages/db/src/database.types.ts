@@ -251,6 +251,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"maintenance_windows": {
+                  Row: {
+                    "booking_id": string | null,"car_id": string,"closed_at": string | null,"closed_by": string | null,"created_at": string,"expected_end_at": string | null,"id": string,"opened_by": string | null,"reason": string | null,"starts_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "booking_id"?: string | null,"car_id": string,"closed_at"?: string | null,"closed_by"?: string | null,"created_at"?: string,"expected_end_at"?: string | null,"id"?: string,"opened_by"?: string | null,"reason"?: string | null,"starts_at"?: string
+                  }
+                  Update: {
+                    "booking_id"?: string | null,"car_id"?: string,"closed_at"?: string | null,"closed_by"?: string | null,"created_at"?: string,"expected_end_at"?: string | null,"id"?: string,"opened_by"?: string | null,"reason"?: string | null,"starts_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "maintenance_windows_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_windows_car_id_fkey"
+      columns: ["car_id"]
+isOneToOne: false
+      referencedRelation: "car_catalogue"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_windows_car_id_fkey"
+      columns: ["car_id"]
+isOneToOne: false
+      referencedRelation: "cars"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_windows_closed_by_fkey"
+      columns: ["closed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_windows_opened_by_fkey"
+      columns: ["opened_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"email": string | null,"full_name": string | null,"id": string,"is_active": boolean,"locale": Database["public"]['Enums']["app_locale"],"phone": string | null,"role": Database["public"]['Enums']["app_role"],"updated_at": string
@@ -343,8 +387,14 @@ isOneToOne: false
 "auth_role":
 { Args: Record<PropertyKey, never>; Returns: Database["public"]['Enums']["app_role"]
                            },
+"back_in_service":
+{ Args: { "p_car_id": string }; Returns: undefined
+                           },
 "cancel_booking":
 { Args: { "p_booking_id": string,"p_note"?: string }; Returns: undefined
+                           },
+"clear_car_unavailable":
+{ Args: { "p_booking_id": string }; Returns: undefined
                            },
 "create_booking":
 { Args: { "p_car_id": string,"p_pickup": string,"p_return": string }; Returns: {
@@ -392,6 +442,9 @@ isOneToOne: false
 "public_settings":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"reassign_car":
+{ Args: { "p_booking_id": string,"p_car_id": string }; Returns: undefined
+                           },
 "reject_booking":
 { Args: { "p_booking_id": string,"p_note": string }; Returns: undefined
                            },
@@ -408,6 +461,9 @@ isOneToOne: false
               "colour": string,"cover_photo_path": string,"daily_rate_sen": number,"days": number,"due_at_pickup_sen": number,"fuel_type": string,"id": string,"late_fee_per_hour_sen": number,"make": string,"model": string,"photo_paths": (string)[],"rental_sen": number,"seats": number,"security_deposit_sen": number,"transmission": Database["public"]['Enums']["transmission"],"year": number
             }[]
                            },
+"send_to_service":
+{ Args: { "p_car_id": string,"p_expected_end_at"?: string,"p_reason": string }; Returns: number
+                           },
 "set_car_active":
 { Args: { "p_active": boolean,"p_car_id": string }; Returns: undefined
                            },
@@ -416,6 +472,11 @@ isOneToOne: false
                            },
 "set_user_role":
 { Args: { "p_role": Database["public"]['Enums']["app_role"],"p_user_id": string }; Returns: undefined
+                           },
+"swap_options":
+{ Args: { "p_booking_id": string }; Returns: {
+              "daily_rate_sen": number,"id": string,"make": string,"model": string,"plate": string,"same_model": boolean,"seats": number,"transmission": Database["public"]['Enums']["transmission"]
+            }[]
                            },
 "update_settings":
 { Args: { "p_changes": Json }; Returns: {
