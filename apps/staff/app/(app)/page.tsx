@@ -13,6 +13,7 @@ type Row = {
   status: "pending_payment" | "flagged" | "confirmed" | "on_rent" | "overdue" | "returned" | "closed" | "cancelled";
   pickup_at: string;
   return_at: string;
+  flag_reasons: string[];
   car: { plate: string; make: string; model: string } | null;
   customer: { full_name: string | null } | null;
 };
@@ -29,17 +30,22 @@ export default async function TodayPage() {
   const { label: todayLabel, start, end } = todayMYT();
 
   const supabase = await createClient();
-  const select = "id, ref, status, pickup_at, return_at, car:cars(plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name)";
-  const [approval, overdue, pickups, returns] = await Promise.all([
+  const select = "id, ref, status, pickup_at, return_at, flag_reasons, car:cars(plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name)";
+  const [flagged, overdue, pickups, returns] = await Promise.all([
     supabase.from("bookings").select(select).eq("status", "flagged").order("pickup_at").returns<Row[]>(),
     supabase.from("bookings").select(select).eq("status", "overdue").order("return_at").returns<Row[]>(),
     supabase.from("bookings").select(select).eq("status", "confirmed").gte("pickup_at", start).lt("pickup_at", end).order("pickup_at").returns<Row[]>(),
     supabase.from("bookings").select(select).eq("status", "on_rent").gte("return_at", start).lt("return_at", end).order("return_at").returns<Row[]>(),
   ]);
 
+  // A booking whose car went to the workshop needs a swap before anything else; the rest wait for approval.
+  const needsCar = (flagged.data ?? []).filter((r) => r.flag_reasons.includes("car_unavailable"));
+  const approval = (flagged.data ?? []).filter((r) => !r.flag_reasons.includes("car_unavailable"));
+
   const sections = [
+    { key: "needsCar", rows: needsCar, time: (r: Row) => r.pickup_at, pattern: "EEE d MMM, HH:mm" },
     // Approvals and overdue cars can be on any day, so they show the date; today's lists show the time only.
-    { key: "approval", rows: approval.data ?? [], time: (r: Row) => r.pickup_at, pattern: "EEE d MMM, HH:mm" },
+    { key: "approval", rows: approval, time: (r: Row) => r.pickup_at, pattern: "EEE d MMM, HH:mm" },
     { key: "overdue", rows: overdue.data ?? [], time: (r: Row) => r.return_at, pattern: "EEE d MMM, HH:mm" },
     { key: "pickups", rows: pickups.data ?? [], time: (r: Row) => r.pickup_at, pattern: "HH:mm" },
     { key: "returns", rows: returns.data ?? [], time: (r: Row) => r.return_at, pattern: "HH:mm" },
@@ -69,7 +75,13 @@ export default async function TodayPage() {
                         {formatMYT(s.time(r), s.pattern)} · {r.car?.plate}
                       </span>
                     }
-                    value={<StatusBadge tone={BOOKING_STATUS_TONE[r.status]} label={tb(r.status)} />}
+                    value={
+                      s.key === "needsCar" ? (
+                        <StatusBadge tone={BOOKING_STATUS_TONE[r.status]} label={t("needsCarBadge")} />
+                      ) : (
+                        <StatusBadge tone={BOOKING_STATUS_TONE[r.status]} label={tb(r.status)} />
+                      )
+                    }
                   />
                 ))}
               </ListGroup>

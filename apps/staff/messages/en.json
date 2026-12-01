@@ -36,12 +36,14 @@
       "approval": "Needs approval",
       "overdue": "Overdue",
       "pickups": "Pick-ups today",
-      "returns": "Returns today"
+      "returns": "Returns today",
+      "needsCar": "Needs another car"
     },
     "quiet": {
       "title": "Nothing needs you right now",
       "message": "No bookings wait for approval, and no cars are due out or back today."
-    }
+    },
+    "needsCarBadge": "Needs a car"
   },
   "roles": {
     "customer": "Customer",
@@ -149,6 +151,33 @@
         "failed": "The car was not added. Check the connection and try again.",
         "car": "Car"
       }
+    },
+    "service": {
+      "send": "Send to service",
+      "sendTitle": "Send to service",
+      "howLong": "For about how long?",
+      "lengths": {
+        "1": "1 day",
+        "3": "3 days",
+        "7": "1 week",
+        "unknown": "Not sure"
+      },
+      "reason": "What does it need?",
+      "reasonHint": "For example: brakes, tyres, dent on the door.",
+      "pickHowLong": "Choose how long.",
+      "needReason": "Say what the car needs.",
+      "willFlag": "{n, plural, one {# booking} other {# bookings}} in this time will need another car. They will show on Today.",
+      "sendConfirm": "Send to service",
+      "sent": "Car sent to service",
+      "sentWithBookings": "Car sent to service. {n, plural, one {# booking needs} other {# bookings need}} another car.",
+      "back": "Back in service",
+      "backDone": "Car back in service",
+      "failed": "Not saved. Check the connection and try again.",
+      "inSince": "In service since {date}",
+      "inService": "In service",
+      "expected": "Expected back {date}.",
+      "notSure": "Not sure when it will be back.",
+      "needsCar": "Needs another car"
     }
   },
   "bookingStatus": {
@@ -199,7 +228,8 @@
       "underage": "under 18 at pick-up",
       "passport_expires": "passport ends before the return",
       "licence_expires": "licence ends before the return",
-      "foreign_licence_no_idp": "licence from abroad without an IDP"
+      "foreign_licence_no_idp": "licence from abroad without an IDP",
+      "car_unavailable": "car is in service"
     },
     "actions": {
       "approve": "Approve booking",
@@ -229,7 +259,22 @@
       "takeBack": "Take car back"
     },
     "handedOver": "Handed over",
-    "returned": "Returned"
+    "returned": "Returned",
+    "swap": {
+      "button": "Swap car",
+      "title": "Choose another car",
+      "help": "Free for the same dates. The same model is shown first.",
+      "none": "No other car is free for these dates. Reject the booking, or put the car back in service if it is ready.",
+      "pick": "Choose a car.",
+      "seats": "{n} seats",
+      "perDay": "a day",
+      "sameModel": "Same model",
+      "price": "The customer keeps the price they booked at.",
+      "confirm": "Move booking to {plate}",
+      "confirmEmpty": "Move booking",
+      "failed": "Not saved. Check the connection and try again.",
+      "done": "Booking moved to {plate}"
+    }
   },
   "handover": {
     "title": "Hand over",

@@ -12,6 +12,7 @@ type Booking = {
   id: string;
   ref: string;
   status: "pending_payment" | "flagged" | "confirmed" | "on_rent" | "overdue" | "returned" | "closed" | "cancelled";
+  approved_at: string | null;
   pickup_at: string;
   return_at: string;
   days: number;
@@ -42,7 +43,7 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   const { data: b } = await supabase
     .from("bookings")
     .select(
-      "id, ref, status, pickup_at, return_at, days, rental_sen, security_deposit_sen, amount_paid_sen, late_fee_sen, damage_fee_sen, flag_reasons, cancel_reason, cancel_note, customer_id, car:cars(id, plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name, phone, email)",
+      "id, ref, status, approved_at, pickup_at, return_at, days, rental_sen, security_deposit_sen, amount_paid_sen, late_fee_sen, damage_fee_sen, flag_reasons, cancel_reason, cancel_note, customer_id, car:cars(id, plate, make, model), customer:profiles!bookings_customer_id_fkey(full_name, phone, email)",
     )
     .eq("id", id)
     .returns<Booking[]>()
@@ -74,6 +75,12 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
   const due = b.rental_sen + b.security_deposit_sen - b.amount_paid_sen;
   const handover = inspections?.find((x) => x.kind === "handover");
   const returned = inspections?.find((x) => x.kind === "return");
+  // Its car is in the workshop: offer the cars that are free for the same dates.
+  const needsCar = b.status === "flagged" && b.flag_reasons.includes("car_unavailable");
+  const { data: swap } = needsCar ? await supabase.rpc("swap_options", { p_booking_id: b.id }) : { data: null };
+  // Once approved, the old reasons are settled: only the car still needs a person.
+  const reasons = b.approved_at ? b.flag_reasons.filter((r) => r === "car_unavailable") : b.flag_reasons;
+  const tsv = await getTranslations("cars.service");
   const beforeHandover = b.status === "flagged" || b.status === "confirmed" || b.status === "pending_payment";
 
   return (
@@ -90,13 +97,13 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-(--margin)">
         <div className="flex items-center justify-between gap-3">
           <p className="text-(length:--t-title3) font-semibold">{b.customer?.full_name || b.customer?.email}</p>
-          <StatusBadge tone={BOOKING_STATUS_TONE[b.status]} label={tb(b.status)} />
+          <StatusBadge tone={BOOKING_STATUS_TONE[b.status]} label={needsCar ? tsv("needsCar") : tb(b.status)} />
         </div>
 
-        {b.status === "flagged" && b.flag_reasons.length > 0 && (
+        {b.status === "flagged" && reasons.length > 0 && (
           <Notice tone="warning">
             <span className="block font-semibold">{t("why")}</span>
-            {b.flag_reasons.map((r) => t.has(`reasons.${r}`) ? t(`reasons.${r}`) : r).join(" · ")}
+            {reasons.map((r) => (t.has(`reasons.${r}`) ? t(`reasons.${r}`) : r)).join(" · ")}
           </Notice>
         )}
         {b.status === "cancelled" && b.cancel_note && <Notice tone="info">{b.cancel_note}</Notice>}
@@ -187,7 +194,7 @@ export default async function StaffBookingPage({ params }: PageProps<"/bookings/
           )}
         </section>
 
-        <BookingActions bookingId={b.id} status={b.status} started={hasStarted(b.pickup_at)} />
+        <BookingActions bookingId={b.id} status={b.status} started={hasStarted(b.pickup_at)} swap={swap ?? undefined} />
       </main>
     </>
   );

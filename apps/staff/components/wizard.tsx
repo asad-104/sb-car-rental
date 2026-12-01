@@ -48,13 +48,15 @@ export function WizardFrame(props: {
   );
 }
 
-/** Big single-choice buttons: one tap answers the question; the chosen one carries a tick. */
-export function Choices({ options, label, selected, onChoose, cols = 2 }: {
+/** Big single-choice buttons: one tap answers the question; the chosen one carries a tick. `onSheet` darkens the
+ * resting fill so the buttons still show on a sheet's own surface. */
+export function Choices({ options, label, selected, onChoose, cols = 2, onSheet = false }: {
   options: string[];
   label: (o: string) => ReactNode;
   selected: string | null;
   onChoose: (o: string) => void;
   cols?: 1 | 2 | 3;
+  onSheet?: boolean;
 }) {
   const grid = cols === 1 ? "grid-cols-1" : cols === 3 ? "grid-cols-3" : "grid-cols-2";
   return (
@@ -69,7 +71,7 @@ export function Choices({ options, label, selected, onChoose, cols = 2 }: {
             aria-checked={on}
             onClick={() => onChoose(o)}
             className={`ui-press ui-focus relative flex min-h-14 items-center justify-center gap-2 rounded-(--r-cell) px-3 text-(length:--t-body) font-semibold ${
-              on ? "bg-accent-soft text-accent-ink shadow-[inset_0_0_0_2px_var(--c-accent)]" : "bg-surface-1 text-ink"
+              on ? "bg-accent-soft text-accent-ink shadow-[inset_0_0_0_2px_var(--c-accent)]" : onSheet ? "bg-surface-3 text-ink" : "bg-surface-1 text-ink"
             }`}
           >
             {on && <Check aria-hidden className="size-4 shrink-0" strokeWidth={2.5} />}

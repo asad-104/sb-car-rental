@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Car, ChevronLeft } from "lucide-react";
 import { BOOKING_STATUS_TONE, CAR_STATUS_TONE, formatMYT, formatRM } from "@sb/core";
-import { ListGroup, ListRow, NavBar, StatusBadge } from "@sb/ui";
+import { ListGroup, ListRow, NavBar, Notice, StatusBadge } from "@sb/ui";
 import { carPhotoUrl } from "@/lib/cars";
 import { createClient } from "@/lib/supabase/server";
+import { ServiceActions } from "./service";
 
 export default async function CarPage({ params }: PageProps<"/cars/[id]">) {
   const { id } = await params;
@@ -15,19 +16,21 @@ export default async function CarPage({ params }: PageProps<"/cars/[id]">) {
   const tb = await getTranslations("bookingStatus");
 
   const supabase = await createClient();
-  const [{ data: car }, { data: photos }, { data: bookings }] = await Promise.all([
+  const [{ data: car }, { data: photos }, { data: bookings }, { data: service }] = await Promise.all([
     supabase.from("cars").select("*").eq("id", id).maybeSingle(),
     supabase.from("car_photos").select("path").eq("car_id", id).order("sort"),
     supabase
       .from("bookings")
-      .select("id, ref, pickup_at, return_at, status")
+      .select("id, ref, pickup_at, return_at, status, flag_reasons")
       .eq("car_id", id)
       .in("status", ["flagged", "confirmed", "on_rent", "overdue"])
       .order("pickup_at")
-      .limit(5),
+      .limit(50),
+    supabase.from("maintenance_windows").select("starts_at, expected_end_at, reason").eq("car_id", id).is("closed_at", null).maybeSingle(),
   ]);
   if (!car) notFound();
 
+  const tsv = await getTranslations("cars.service");
   const paths = photos?.length ? photos.map((p) => p.path) : car.cover_photo_path ? [car.cover_photo_path] : [];
 
   return (
@@ -69,6 +72,16 @@ export default async function CarPage({ params }: PageProps<"/cars/[id]">) {
           )}
         </div>
 
+        {car.status === "maintenance" && (
+          <Notice tone="warning">
+            <span className="block font-semibold">
+              {service ? tsv("inSince", { date: formatMYT(service.starts_at, "EEE d MMM") }) : tsv("inService")}
+            </span>
+            {service && (service.expected_end_at ? tsv("expected", { date: formatMYT(service.expected_end_at, "EEE d MMM") }) : tsv("notSure"))}
+            {service?.reason && <span className="mt-1 block">{service.reason}</span>}
+          </Notice>
+        )}
+
         <ListGroup>
           <ListRow title={t("detail.year")} value={car.year} />
           <ListRow title={t("detail.seats")} value={car.seats} />
@@ -85,16 +98,23 @@ export default async function CarPage({ params }: PageProps<"/cars/[id]">) {
 
         {bookings?.length ? (
           <ListGroup header={t("detail.upcoming")}>
-            {bookings.map((b) => (
+            {bookings.slice(0, 5).map((b) => (
               <ListRow
                 key={b.id}
+                href={`/bookings/${b.id}`}
+                as={Link}
                 title={<span dir="ltr">{b.ref}</span>}
                 subtitle={
                   <span dir="ltr" className="ui-num">
                     {formatMYT(b.pickup_at, "d MMM, HH:mm")} – {formatMYT(b.return_at, "d MMM, HH:mm")}
                   </span>
                 }
-                value={<StatusBadge tone={BOOKING_STATUS_TONE[b.status]} label={tb(b.status)} />}
+                value={
+                  <StatusBadge
+                    tone={BOOKING_STATUS_TONE[b.status]}
+                    label={b.flag_reasons.includes("car_unavailable") ? tsv("needsCar") : tb(b.status)}
+                  />
+                }
               />
             ))}
           </ListGroup>
@@ -103,6 +123,10 @@ export default async function CarPage({ params }: PageProps<"/cars/[id]">) {
             <h2 className="px-4 text-(length:--t-footnote) text-ink-2">{t("detail.upcoming")}</h2>
             <p className="rounded-(--r-group) bg-surface-1 px-4 py-3 text-(length:--t-body) text-ink-2">{t("detail.noUpcoming")}</p>
           </section>
+        )}
+
+        {car.is_active && (
+          <ServiceActions carId={car.id} status={car.status} upcoming={(bookings ?? []).filter((b) => b.status !== "on_rent" && b.status !== "overdue")} />
         )}
       </main>
     </>
