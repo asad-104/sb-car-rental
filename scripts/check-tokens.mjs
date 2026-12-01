@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const SCAN = ["apps/staff/app", "apps/staff/lib", "packages/ui/src"];
+const SCAN = ["apps/staff/app", "apps/staff/lib", "apps/web/app", "apps/web/lib", "packages/ui/src"];
 const SKIP_FILES = new Set(["packages/ui/src/tokens.css", "packages/ui/src/tokens.ts"]);
 
 // Staff screens written before the design system. Part 2 rebuilds them on tokens and removes them from this list.
@@ -15,11 +15,12 @@ const LEGACY = new Set([
   "apps/staff/app/(app)/cars/[id]/page.tsx",
   "apps/staff/app/(app)/cars/new/wizard.tsx",
   "apps/staff/app/(app)/me/page.tsx",
-  "apps/staff/app/(app)/page.tsx",
-  "apps/staff/app/(app)/tab-bar.tsx",
   "apps/staff/app/login/page.tsx",
   "apps/staff/app/login/login-form.tsx",
   "apps/staff/app/set-password/page.tsx",
+  "apps/web/app/login/page.tsx",
+  "apps/web/app/login/login-form.tsx",
+  "apps/web/app/account/page.tsx",
 ]);
 
 const PALETTE = "red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|white|black";

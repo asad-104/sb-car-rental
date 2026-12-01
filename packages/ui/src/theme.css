@@ -1,0 +1,40 @@
+/* Tailwind colour names for the design tokens, shared by both apps. Import after "tailwindcss" and tokens.css:
+     @import "tailwindcss"; @import "@sb/ui/tokens.css"; @import "@sb/ui/theme.css"; @import "@sb/ui/ui.css"; */
+@theme inline {
+  --color-bg: var(--c-bg-base);
+  --color-raised: var(--c-bg-raised);
+  --color-sunken: var(--c-bg-sunken);
+  --color-surface-1: var(--c-surface-1);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-ink: var(--c-text);
+  --color-ink-2: var(--c-text-secondary);
+  --color-ink-3: var(--c-text-tertiary);
+  --color-ink-4: var(--c-ink-4);
+  --color-ink-10: var(--c-ink-10);
+  --color-ink-20: var(--c-ink-20);
+  --color-ink-40: var(--c-ink-40);
+  --color-line: var(--c-line);
+  --color-pressed: var(--c-pressed);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-on-accent: var(--c-on-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-contrast: var(--c-contrast);
+  --color-on-contrast: var(--c-on-contrast);
+  --color-control-thumb: var(--c-control-thumb);
+  --color-brand: var(--c-brand);
+  --color-brand-ink: var(--c-brand-ink);
+  --color-st-green: var(--c-status-green);
+  --color-st-green-soft: var(--c-status-green-soft);
+  --color-st-blue: var(--c-status-blue);
+  --color-st-blue-soft: var(--c-status-blue-soft);
+  --color-st-orange: var(--c-status-orange);
+  --color-st-orange-soft: var(--c-status-orange-soft);
+  --color-st-red: var(--c-status-red);
+  --color-st-red-soft: var(--c-status-red-soft);
+  --color-st-amber: var(--c-status-amber);
+  --color-st-amber-soft: var(--c-status-amber-soft);
+  --color-st-grey: var(--c-status-grey);
+  --color-st-grey-soft: var(--c-status-grey-soft);
+}

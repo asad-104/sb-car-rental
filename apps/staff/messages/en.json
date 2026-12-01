@@ -31,7 +31,16 @@
     "title": "Today",
     "hello": "Hello, {name}",
     "role": "Role: {role}",
-    "comingSoon": "New bookings, pick-ups and returns will show here."
+    "sections": {
+      "approval": "Needs approval",
+      "overdue": "Overdue",
+      "pickups": "Pick-ups today",
+      "returns": "Returns today"
+    },
+    "quiet": {
+      "title": "Nothing needs you right now",
+      "message": "No bookings wait for approval, and no cars are due out or back today."
+    }
   },
   "roles": {
     "customer": "Customer",
@@ -41,7 +50,8 @@
   "nav": {
     "today": "Today",
     "cars": "Cars",
-    "me": "Me"
+    "me": "Me",
+    "label": "Main"
   },
   "me": {
     "title": "Me"
