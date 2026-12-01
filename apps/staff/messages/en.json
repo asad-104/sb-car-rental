@@ -224,7 +224,105 @@
         "approve": "Booking approved",
         "reject": "Booking rejected",
         "cancel": "Booking cancelled"
+      },
+      "handOver": "Hand over car"
+    },
+    "handedOver": "Handed over"
+  },
+  "handover": {
+    "title": "Hand over",
+    "carNotReady": "This car is not back in the yard yet, or it is in service. Swap the car or wait for it.",
+    "backToBooking": "Back to the booking",
+    "step": "Step {n} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "cancel": "Cancel",
+    "failed": "Not saved. Check the connection and try again. Nothing was handed over.",
+    "done": "{ref} handed over",
+    "documents": {
+      "title": "Check the documents",
+      "help": "Hold the real passport and licence next to these photos. The face, name and numbers must match the person at the counter.",
+      "name": "Name",
+      "passportNo": "Passport number",
+      "missing": "Not uploaded. Check the original.",
+      "match": "They match the person",
+      "need": "Confirm the documents match the person.",
+      "kinds": {
+        "passport": "Passport",
+        "licence_front": "Licence",
+        "idp": "International Driving Permit"
       }
+    },
+    "photos": {
+      "title": "Photos of the car",
+      "help": "Front, back and both sides, so any marks already there are on record. Add close-ups of any damage.",
+      "sides": {
+        "front": "Front",
+        "back": "Back",
+        "left": "Left side",
+        "right": "Right side",
+        "dashboard": "Dashboard"
+      },
+      "optional": "Optional",
+      "retake": "Retake",
+      "closeup": "Close-up",
+      "remove": "Remove photo",
+      "need": "Take the front, back and both sides."
+    },
+    "odometer": {
+      "title": "Odometer",
+      "help": "Last recorded: {km} km. Type what the dashboard shows now.",
+      "helpFirst": "Type what the dashboard shows.",
+      "invalid": "Type the kilometres shown, numbers only.",
+      "lower": "That is lower than the last reading ({km} km). Check it again."
+    },
+    "fuel": {
+      "title": "Fuel",
+      "need": "Choose the fuel level.",
+      "levels": {
+        "full": "Full",
+        "three_quarters": "3/4",
+        "half": "Half",
+        "quarter": "1/4",
+        "empty": "Empty"
+      }
+    },
+    "notes": {
+      "title": "Anything to note?",
+      "help": "Marks or damage already on the car, or anything the customer was told. You can leave this empty.",
+      "label": "Notes (optional)"
+    },
+    "deposit": {
+      "title": "Security deposit",
+      "help": "How is the customer paying the deposit?",
+      "cash": "Cash",
+      "transfer": "Bank transfer",
+      "none": "No deposit for this car.",
+      "need": "Choose how the deposit is paid."
+    },
+    "cash": {
+      "title": "Collect the money",
+      "help": "Count the cash, then confirm.",
+      "rental": "Rental",
+      "deposit": "Deposit ({method})",
+      "received": "I received {amount} in cash",
+      "transfer": "The {amount} bank transfer has arrived",
+      "paid": "Nothing to collect in cash.",
+      "need": "Confirm the money was received."
+    },
+    "review": {
+      "title": "Check and hand over",
+      "booking": "Booking",
+      "customer": "Customer",
+      "car": "Car",
+      "photos": "Photos",
+      "rental": "Rental",
+      "deposit": "Deposit ({method})",
+      "cashNow": "Cash in hand now",
+      "help": "After this the car is on rent and the money is in today's cash.",
+      "confirm": "Hand over car",
+      "saving": "Saving…",
+      "notes": "Notes"
     }
   }
 }

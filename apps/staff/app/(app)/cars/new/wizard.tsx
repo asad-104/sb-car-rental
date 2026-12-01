@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { formatRM, ringgitToSen } from "@sb/core";
-import { Camera, Check, X } from "lucide-react";
+import { Camera, X } from "lucide-react";
 import { Button, ListGroup, ListRow, Notice, TextField } from "@sb/ui";
+import { Choices, NumberField, WizardFrame } from "@/components/wizard";
 import { MAKES } from "@/lib/cars";
 import { createClient } from "@/lib/supabase/client";
 import { shrinkPhoto } from "@sb/ui/shrink-photo";
@@ -176,24 +177,26 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
   const models = useMemo(() => MAKES[d.make] ?? [], [d.make]);
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-5 px-(--margin) pt-[calc(env(safe-area-inset-top)+1rem)]">
-      {/* Progress: a bar of segments that fills in reading order (mirrored in Arabic). */}
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <button type="button" onClick={back} disabled={busy} className="ui-focus -ms-2 min-h-11 rounded-(--r-control) px-2 text-(length:--t-body) text-accent disabled:opacity-40">
-            {i === 0 ? t("cancel") : t("back")}
-          </button>
-          <p className="ui-num text-(length:--t-footnote) text-ink-2">{t("step", { n: i + 1, total: STEPS.length })}</p>
-        </div>
-        <ol className="flex gap-1" aria-hidden>
-          {STEPS.map((s, n) => (
-            <li key={s} className={`h-1 flex-1 rounded-full transition-colors duration-(--dur-base) ${n <= i ? "bg-accent" : "bg-ink-10"}`} />
-          ))}
-        </ol>
-        <h1 className="pt-2 text-(length:--t-title1) leading-tight font-bold tracking-(--tracking-title)">{title}</h1>
-      </div>
-
-      <div className="flex flex-1 flex-col gap-4">
+    <WizardFrame
+      backLabel={i === 0 ? t("cancel") : t("back")}
+      onBack={back}
+      busy={busy}
+      stepLabel={t("step", { n: i + 1, total: STEPS.length })}
+      index={i}
+      total={STEPS.length}
+      title={title}
+      action={
+        step === "review" ? (
+          <Button size="lg" onClick={save} loading={busy}>
+            {busy ? t("review.adding") : t("review.add")}
+          </Button>
+        ) : (
+          <Button size="lg" onClick={next}>
+            {t("next")}
+          </Button>
+        )
+      }
+    >
         {step === "photos" && (
           <>
             <p className="text-(length:--t-body) text-ink-2">{t("photos.help")}</p>
@@ -297,7 +300,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
         {(step === "rate" || step === "deposit" || step === "lateFee") && (
           <>
             <p className="text-(length:--t-body) text-ink-2">{t(`${step}.help`)}</p>
-            <MoneyField label={title} value={d[step]} onChange={(v) => set({ [step]: v } as Partial<Draft>)} />
+            <NumberField label={title} unit="RM" value={d[step]} onChange={(v) => set({ [step]: v } as Partial<Draft>)} />
             {step === "rate" && hint && <p className="text-(length:--t-footnote) text-ink-2">{t("rate.suggested", { model: d.model })}</p>}
           </>
         )}
@@ -323,65 +326,6 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
         )}
 
         {error && <Notice>{error}</Notice>}
-      </div>
-
-      {/* The one main action, pinned above the tab bar within thumb reach. */}
-      <div className="sticky bottom-[calc(3.25rem+env(safe-area-inset-bottom)+0.75rem)] bg-bg pt-2 pb-1">
-        {step === "review" ? (
-          <Button size="lg" onClick={save} loading={busy}>
-            {busy ? t("review.adding") : t("review.add")}
-          </Button>
-        ) : (
-          <Button size="lg" onClick={next}>
-            {t("next")}
-          </Button>
-        )}
-      </div>
-    </main>
-  );
-}
-
-/** Big single-choice buttons: one tap answers the question and moves on; the chosen one carries a tick. */
-function Choices({ options, label, selected, onChoose, cols = 2 }: {
-  options: string[]; label: (o: string) => string; selected: string | null; onChoose: (o: string) => void; cols?: 1 | 2 | 3;
-}) {
-  const grid = cols === 1 ? "grid-cols-1" : cols === 3 ? "grid-cols-3" : "grid-cols-2";
-  return (
-    <div className={`grid gap-2 ${grid}`} role="radiogroup">
-      {options.map((o) => {
-        const on = o === selected;
-        return (
-          <button
-            key={o}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => onChoose(o)}
-            className={`ui-press ui-focus relative flex min-h-14 items-center justify-center gap-2 rounded-(--r-cell) px-3 text-(length:--t-body) font-semibold ${
-              on ? "bg-accent-soft text-accent-ink shadow-[inset_0_0_0_2px_var(--c-accent)]" : "bg-surface-1 text-ink"
-            }`}
-          >
-            {on && <Check aria-hidden className="size-4" strokeWidth={2.5} />}
-            {label(o)}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function MoneyField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <label dir="ltr" className="ui-hairline flex items-center gap-3 rounded-(--r-cell) bg-surface-1 px-4 focus-within:shadow-[inset_0_0_0_2px_var(--c-accent)]">
-      <span className="text-(length:--t-title2) font-semibold text-ink-3">RM</span>
-      <input
-        value={value}
-        onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ""))}
-        inputMode="decimal"
-        autoFocus
-        aria-label={label}
-        className="ui-num min-h-20 w-full bg-transparent text-(length:--t-large-title) font-bold outline-none"
-      />
-    </label>
+    </WizardFrame>
   );
 }
