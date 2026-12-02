@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Car, CircleUser } from "lucide-react";
+import { Banknote, CalendarDays, Car, CircleUser } from "lucide-react";
 import { TabBar } from "@sb/ui";
 
-const ICONS = { today: <CalendarDays />, cars: <Car />, me: <CircleUser /> };
+const ICONS = { today: <CalendarDays />, cars: <Car />, cash: <Banknote />, me: <CircleUser /> };
 
 /** The app's tab bar: the design system's TabBar with Next's Link and the current section marked. */
 export function AppTabBar({ labels, navLabel }: { labels: Record<keyof typeof ICONS, string>; navLabel: string }) {
@@ -14,6 +14,7 @@ export function AppTabBar({ labels, navLabel }: { labels: Record<keyof typeof IC
     [
       ["today", "/"],
       ["cars", "/cars"],
+      ["cash", "/cash"],
       ["me", "/me"],
     ] as const
   ).map(([key, href]) => ({

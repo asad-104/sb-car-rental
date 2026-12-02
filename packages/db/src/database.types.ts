@@ -393,6 +393,11 @@ isOneToOne: false
 "cancel_booking":
 { Args: { "p_booking_id": string,"p_note"?: string }; Returns: undefined
                            },
+"cash_summary":
+{ Args: { "p_day": string }; Returns: {
+              "cash_in_sen": number,"cash_out_sen": number,"deposits_held": number,"deposits_held_cash_sen": number,"deposits_held_transfer_sen": number,"movements": number,"net_cash_sen": number,"transfer_in_sen": number,"transfer_out_sen": number
+            }[]
+                           },
 "clear_car_unavailable":
 { Args: { "p_booking_id": string }; Returns: undefined
                            },

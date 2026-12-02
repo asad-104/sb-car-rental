@@ -54,7 +54,8 @@
     "today": "Today",
     "cars": "Cars",
     "me": "Me",
-    "label": "Main"
+    "label": "Main",
+    "cash": "Cash"
   },
   "me": {
     "title": "Me",
@@ -427,6 +428,38 @@
       "confirm": "Take car back",
       "help": "After this the booking is closed and the car is available again.",
       "helpDamaged": "After this the booking is closed and the car goes to maintenance until it is repaired."
+    }
+  },
+  "cash": {
+    "title": "Cash",
+    "days": "Choose a day",
+    "earlier": "Day before",
+    "later": "Day after",
+    "today": "Today",
+    "net": "Net cash",
+    "netHelp": "Cash in minus cash out on this day. Bank transfers are shown apart and are not in the drawer.",
+    "cashIn": "Cash in",
+    "cashOut": "Cash out",
+    "transferIn": "Bank transfers in",
+    "transferOut": "Bank transfers out",
+    "held": "Deposits held now · {n}",
+    "heldHelp": "Customers get these back when they return the car.",
+    "heldCash": "In cash",
+    "heldTransfer": "By bank transfer",
+    "movements": "Movements · {n}",
+    "transfer": "Bank transfer",
+    "reasons": {
+      "rental": "Rental",
+      "deposit_taken": "Deposit taken",
+      "deposit_returned": "Deposit given back",
+      "late_fee": "Late fee",
+      "damage": "Damage",
+      "float_adjust": "Drawer adjustment"
+    },
+    "empty": {
+      "title": "No money moved",
+      "today": "Nothing yet today. Handovers and returns show here.",
+      "day": "No money moved on this day."
     }
   }
 }

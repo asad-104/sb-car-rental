@@ -14,3 +14,20 @@ export function todayMYT(now = Date.now()) {
 export function nowISO() {
   return new Date().toISOString();
 }
+
+/** Today's date in Malaysia as yyyy-MM-dd (the Cash tab's day). */
+export function todayDateMYT(now = Date.now()) {
+  return formatMYT(now, "yyyy-MM-dd");
+}
+
+/** A yyyy-MM-dd day moved by n days (calendar arithmetic, no time zone involved). */
+export function shiftDay(day: string, n: number) {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
+/** Midday of a yyyy-MM-dd day in Malaysia, for formatting the day's label. */
+export function middayMYT(day: string) {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+  return fromMYTParts(y, m, d, 12, 0);
+}
