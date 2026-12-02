@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, FileUp, IdCard } from "lucide-react";
-import { formatRMShort } from "@sb/core";
+import { formatRMShort, newId } from "@sb/core";
 import { Button, ListGroup, ListRow, Notice, SegmentedControl, TextField } from "@sb/ui";
 import { shrinkPhoto } from "@sb/ui/shrink-photo";
 import { createClient } from "@/lib/supabase/client";
@@ -92,7 +92,7 @@ export function Checkout({ data }: { data: CheckoutData }) {
     try {
       const blob = await shrinkPhoto(file);
       const ext = blob.type === "application/pdf" ? "pdf" : "jpg";
-      const path = `${data.userId}/${kind}-${crypto.randomUUID()}.${ext}`;
+      const path = `${data.userId}/${kind}-${newId()}.${ext}`;
       const up = await supabase.storage.from("kyc").upload(path, blob, { contentType: blob.type || "image/jpeg" });
       if (up.error) throw up.error;
       const row = await supabase.from("customer_documents").insert({ kind: kind as "passport", storage_path: path });

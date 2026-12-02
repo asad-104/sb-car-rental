@@ -1,6 +1,7 @@
 "use client";
 
 import { Camera, Plus, X } from "lucide-react";
+import { newId } from "@sb/core";
 import { shrinkPhoto } from "@sb/ui/shrink-photo";
 import { FUEL, SIDES, type Fuel, type Side } from "@/lib/inspection";
 import type { createClient } from "@/lib/supabase/client";
@@ -11,7 +12,7 @@ export type Photo = { id: string; blob: Blob; url: string };
 
 export async function toPhoto(file: File): Promise<Photo> {
   const blob = await shrinkPhoto(file);
-  return { id: crypto.randomUUID(), blob, url: URL.createObjectURL(blob) };
+  return { id: newId(), blob, url: URL.createObjectURL(blob) };
 }
 
 /**

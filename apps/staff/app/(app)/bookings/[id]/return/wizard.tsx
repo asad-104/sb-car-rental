@@ -116,7 +116,12 @@ export function ReturnWizard({ booking }: { booking: ReturnBooking }) {
   async function takeSide(side: Side, files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
-    const photo = await toPhoto(file);
+    let photo: Photo;
+    try {
+      photo = await toPhoto(file);
+    } catch {
+      return setError(th("photos.unreadable"));
+    }
     setSides((prev) => {
       if (prev[side]) URL.revokeObjectURL(prev[side].url);
       return { ...prev, [side]: photo };
@@ -125,8 +130,10 @@ export function ReturnWizard({ booking }: { booking: ReturnBooking }) {
   }
   async function addExtras(files: FileList | null) {
     if (!files?.length) return;
-    const added = await Promise.all(Array.from(files).map(toPhoto));
-    setExtras((prev) => [...prev, ...added]);
+    const results = await Promise.allSettled(Array.from(files).map(toPhoto));
+    const added = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+    if (added.length < results.length) setError(th("photos.unreadable"));
+    if (added.length) setExtras((prev) => [...prev, ...added]);
   }
   function removeExtra(id: string) {
     setExtras((prev) => {
