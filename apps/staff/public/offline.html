@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SB Staff · Offline</title>
+    <!--
+      Shown by the service worker when a page cannot load. It must work with no network, so everything is inline.
+      Colours mirror the design tokens (packages/ui/src/tokens.css): bg-base, text, text-secondary, accent, on-accent, brand-ink.
+      No language is known offline, so it says the same thing in English and Arabic.
+    -->
+    <style>
+      :root {
+        --bg: #f2f2f5;
+        --ink: #16161a;
+        --ink-2: #5c5c66;
+        --accent: #1f5fd1;
+        --on-accent: #ffffff;
+        --brand: #a8451a;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0b0d;
+          --ink: #f3f3f5;
+          --ink-2: #a6a6b0;
+          --accent: #2f6be0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+        text-align: center;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 1rem;
+        background: var(--brand);
+        color: var(--on-accent);
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      h1 { margin: 0 0 0.375rem; font-size: 1.375rem; line-height: 1.25; }
+      p { margin: 0; max-width: 22rem; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2); }
+      .ar { direction: rtl; font-family: "Noto Sans Arabic", -apple-system, system-ui, sans-serif; }
+      button {
+        min-height: 3.25rem;
+        width: min(100%, 22rem);
+        margin-top: 0.5rem;
+        border: 0;
+        border-radius: 0.875rem;
+        background: var(--accent);
+        color: var(--on-accent);
+        font: inherit;
+        font-size: 1.0625rem;
+        font-weight: 600;
+      }
+      button:active { transform: scale(0.98); }
+      button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="mark" aria-hidden="true">SB</div>
+    <div>
+      <h1>You're offline</h1>
+      <p>Check the Wi-Fi or mobile data, then try again. Nothing was lost.</p>
+    </div>
+    <div class="ar" lang="ar">
+      <h1>لا يوجد اتصال</h1>
+      <p>تحقق من الواي فاي أو بيانات الجوال، ثم حاول مرة أخرى. لم يُفقد شيء.</p>
+    </div>
+    <button type="button" onclick="location.reload()">Try again · حاول مرة أخرى</button>
+  </body>
+</html>

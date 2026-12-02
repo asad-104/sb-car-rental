@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { dirFor, isLocale } from "@/i18n/locales";
 import { tokens } from "@sb/ui/tokens";
+import { RegisterServiceWorker } from "@/components/register-sw";
 import "./globals.css";
 
 // Apple devices render their own system font; everyone else gets self-hosted Inter (OFL). Never SF Pro.
@@ -12,7 +13,11 @@ const notoArabic = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arab
 
 export const metadata: Metadata = {
   title: "SB Staff",
+  applicationName: "SB Staff",
   robots: { index: false, follow: false },
+  // iPhone "Add to Home Screen": open full-screen like an app, with this name under the icon.
+  appleWebApp: { capable: true, title: "SB Staff", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -37,6 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <RegisterServiceWorker />
       </body>
     </html>
   );

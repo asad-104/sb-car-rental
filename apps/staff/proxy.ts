@@ -4,7 +4,9 @@ import { roleFromClaims } from "@sb/db";
 import { redirectWithCookies, updateSession } from "@/lib/supabase/proxy-session";
 
 // Open without a session. Everything else needs a signed-in staff member or admin.
-const PUBLIC_PATHS = ["/login", "/auth/confirm"];
+// The app's install files (manifest, icons, service worker, offline page) hold no data and must load signed out:
+// a service worker script is never allowed to come through a redirect.
+const PUBLIC_PATHS = ["/login", "/auth/confirm", "/manifest.webmanifest", "/icon", "/apple-icon", "/sw.js", "/offline.html"];
 // Needs a session but not a staff role yet (invited users set their password here).
 const SESSION_ONLY_PATHS = ["/set-password"];
 
