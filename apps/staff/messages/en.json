@@ -55,7 +55,8 @@
     "cars": "Cars",
     "me": "Me",
     "label": "Main",
-    "cash": "Cash"
+    "cash": "Cash",
+    "admin": "Admin"
   },
   "me": {
     "title": "Me",
@@ -462,6 +463,56 @@
       "title": "No money moved",
       "today": "Nothing yet today. Handovers and returns show here.",
       "day": "No money moved on this day."
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "changed": "Last changed {date} by {name}",
+    "mfa": {
+      "titleSetup": "Set up two-step sign-in",
+      "titleVerify": "Enter your code",
+      "helpSetup": "Changing settings needs a code from an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator.",
+      "helpScan": "Scan this code with your authenticator app, then type the 6-digit code it shows.",
+      "helpVerify": "Type the 6-digit code from your authenticator app.",
+      "setUp": "Set up",
+      "qrAlt": "QR code for your authenticator app",
+      "orType": "Or type this key into the app:",
+      "code": "6-digit code",
+      "verify": "Continue",
+      "sixDigits": "Type the 6 digits.",
+      "wrongCode": "That code did not work. Codes change every 30 seconds: try the new one.",
+      "failed": "Could not start. Check the connection and try again."
+    },
+    "settings": {
+      "bookings": "Bookings",
+      "saved": "Saved",
+      "failed": "Not saved. Check the connection and try again.",
+      "noRights": "Not saved: sign in again with your code.",
+      "none": "None",
+      "minutes": "{n} min",
+      "hours": "{n, plural, one {# hour} other {# hours}}",
+      "years": "{n} years",
+      "manual": {
+        "title": "Check every booking by hand",
+        "on": "On: every new booking waits for a person to approve it, even when everything is in order.",
+        "off": "Off: bookings that pass every check are confirmed straight away. The others wait for a person."
+      },
+      "min_age": {
+        "title": "Minimum age to drive",
+        "help": "On the pick-up day. Younger customers can still book, but the booking waits for a person."
+      },
+      "turnaround_min": {
+        "title": "Time between bookings of the same car",
+        "help": "For cleaning and checks. Customers cannot book a car until this long after its last return."
+      },
+      "late_grace_min": {
+        "title": "Free time after the return time",
+        "help": "A car returned within this time pays no late fee. After it, each started hour costs the car's late fee."
+      },
+      "no_show_grace_min": {
+        "title": "Cancel a no-show after",
+        "help": "A confirmed booking not picked up this long after its pick-up time is cancelled, and the car is free again."
+      }
     }
   }
 }
