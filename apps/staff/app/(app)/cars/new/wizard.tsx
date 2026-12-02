@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { formatRM, ringgitToSen } from "@sb/core";
+import { formatRM, newId, ringgitToSen } from "@sb/core";
 import { Camera, X } from "lucide-react";
 import { Button, ListGroup, ListRow, Notice, TextField } from "@sb/ui";
 import { Choices, NumberField, WizardFrame } from "@/components/wizard";
@@ -97,11 +97,15 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
       );
       return;
     }
-    // Prefill the prices from the same model already in the fleet, once.
+    prefillPrices();
+    setI((n) => Math.min(n + 1, STEPS.length - 1));
+  }
+  // Leaving the seats step (by Next or by tapping a choice): prefill the prices from the same model already in
+  // the fleet, once.
+  function prefillPrices() {
     if (step === "seats" && hint && !d.rate && !d.deposit && !d.lateFee) {
       set({ rate: ringgit(hint.rate), deposit: ringgit(hint.deposit), lateFee: ringgit(hint.lateFee) });
     }
-    setI((n) => Math.min(n + 1, STEPS.length - 1));
   }
   function back() {
     setError(null);
@@ -111,6 +115,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
   // Single-choice screens move on as soon as a choice is tapped.
   function choose(patch: Partial<Draft>) {
     set(patch);
+    prefillPrices();
     setError(null);
     setI((n) => Math.min(n + 1, STEPS.length - 1));
   }
@@ -120,10 +125,14 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
     setError(null);
     const added: Photo[] = [];
     for (const file of Array.from(files)) {
-      const blob = await shrinkPhoto(file);
-      added.push({ id: crypto.randomUUID(), blob, url: URL.createObjectURL(blob) });
+      try {
+        const blob = await shrinkPhoto(file);
+        added.push({ id: newId(), blob, url: URL.createObjectURL(blob) });
+      } catch {
+        setError(t("photos.unreadable"));
+      }
     }
-    set({ photos: [...d.photos, ...added] });
+    if (added.length) setD((prev) => ({ ...prev, photos: [...prev.photos, ...added] }));
   }
   function removePhoto(id: string) {
     const p = d.photos.find((x) => x.id === id);
@@ -135,7 +144,7 @@ export function AddCarWizard({ hints }: { hints: Record<string, PriceHint> }) {
     setBusy(true);
     setError(null);
     const supabase = createClient();
-    const carId = crypto.randomUUID();
+    const carId = newId();
     try {
       const paths: string[] = [];
       for (const [n, p] of d.photos.entries()) {

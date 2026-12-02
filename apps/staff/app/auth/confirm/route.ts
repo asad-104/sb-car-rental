@@ -21,8 +21,8 @@ export async function GET(request: NextRequest) {
     ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error;
   }
 
-  // `next` is a same-site path that may carry its own query (?car=…): parse it as a URL, never assign it to
-  // pathname (that would escape the "?" and lose the query).
-  const target = ok ? new URL(next, request.nextUrl.origin) : new URL("/login?error=link_expired", request.nextUrl.origin);
-  return NextResponse.redirect(target);
+  // A relative Location: the browser resolves it against the address it opened the link on, so a phone on the
+  // Wi-Fi address (http://192.168.x.x) stays there instead of being sent to the dev server's own "localhost".
+  // `next` is already a same-site path (safeNext), so this cannot leave the site, and no Host header is trusted.
+  return new NextResponse(null, { status: 307, headers: { Location: ok ? next : "/login?error=link_expired" } });
 }

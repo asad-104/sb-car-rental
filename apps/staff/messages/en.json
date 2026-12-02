@@ -103,7 +103,8 @@
         "take": "Take photo",
         "cover": "Cover",
         "remove": "Remove photo",
-        "need": "Take at least one photo."
+        "need": "Take at least one photo.",
+        "unreadable": "That photo could not be read. Take it again, or choose another one."
       },
       "make": {
         "title": "Which make?",
@@ -317,7 +318,8 @@
       "retake": "Retake",
       "closeup": "Close-up",
       "remove": "Remove photo",
-      "need": "Take the front, back and both sides."
+      "need": "Take the front, back and both sides.",
+      "unreadable": "That photo could not be read. Take it again, or choose another one."
     },
     "odometer": {
       "title": "Odometer",
