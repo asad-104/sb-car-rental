@@ -19,7 +19,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "tokens": "pnpm --filter @sb/ui tokens",
-    "check:tokens": "node scripts/check-tokens.mjs"
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:grants": "node scripts/check-grants.mjs"
   },
   "devDependencies": {
     "supabase": "3.4.0",

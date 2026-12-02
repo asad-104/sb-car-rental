@@ -5,6 +5,14 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "description": "The shared packages have no build step of their own, so Turbo would not see their changes: list them as inputs, or a change to shared styles or code alone replays an old cached build (this shipped stale CSS once).",
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/*/src/**",
+        "$TURBO_ROOT$/packages/*/package.json",
+        "$TURBO_ROOT$/packages/ui/tokens/**",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "dev": {
